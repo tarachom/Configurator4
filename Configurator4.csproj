@@ -27,7 +27,6 @@
 
   <ItemGroup>
     <Content Include="xslt/*.xslt" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="StyleCss/*.css" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
