@@ -7,7 +7,7 @@
   <Author>Тарахомин Юрій Іванович, accounting.org.ua</Author>
   <Desc>Конфігурація "Зберігання та Торгівля"
 https://accounting.org.ua/storage_and_trade.html</Desc>
-  <DateTimeSave>13.11.2026 13:23:20</DateTimeSave>
+  <DateTimeSave>22.11.2026 16:28:29</DateTimeSave>
   <DictTSearch>simple</DictTSearch>
   <GtkVersion>Gtk4</GtkVersion>
   <ConstantsBlocks>
@@ -29724,7 +29724,7 @@ FROM
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>Записи</TabularList>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>PointerControl</Name>
           <FullName>Pointer control</FullName>
           <LatinName>PointerControl</LatinName>
@@ -29734,7 +29734,7 @@ FROM
           <GeneratedCode Zip="1">H4sIAAAAAAAACq1Uy27TQBTdW/I/XCIWTkEGCRaoxa3aUEIEtBHhsUComtq3zhB3xsyMUwVUqYD4AYS6YAFbloCKVBDwDeM/QuNHYicFkcIsMpm5rzPn3Gvbsq0LC2CWbWUbAOj36YE+Tl+lh/pI/9DH+qt+qz+mz/VP/Tk7vUsP9JH+kh5sdTllCkWLMyV45PpykqVusq2FC7aVSMpCaKvBUvm/Y3x2iI9tNbg8vm0jQ0EUBi0eoKvf6J/6W/pSf9df9I/0hT5esi3bYmQXZUx8hJ7igoS4yoK7ggSYWR+2N7cfo6/cXrLtR0TKq3VAy06jK0aDPg3YiN4kkg9HdFMEKKbe1Gg+sq042Y6oDzERipIIsnynpwkWZ8h5lvOGQ2QK1s3vDcKCCMXV+assr4zT9wkLMcj4MOlL/ENOA+gwag70KTrN3FyAMOsBDVS/K1AiU0RRzsCDSxcvLk08WiQu7s82ns0BssWZVO71e7dubazeXt9fbFRy1mHDOQ+IHDEfnK3zEOe2JnjLMAXsTGFzO3J9N1YjpwkrQPYIVWWU20ZVDXKasAiNsvT+mJ9cZmmc/H/QdwP3nAzoBu49oIZIHqNQFKXz8FFzLMf8Bcr3gAfM1Fiq4T5FvmKf0T9EZfAX5SoSSVSTQyUggzEGNyRRYsawaq2Lu+J22JAP0GFJFE3UrcTsT4sjuEJfYQB8iELQAIvuyLp5M0bWwwh95awlSnEG29l2Pp+mVRFKICKUs63e5bFJCHGxe+WNm8lYQVR4uD1UXSKQKSevcZJPNkB38EmCUoEHV2qzUzrdQBr21cTrcs1rDXe4wFZE/YF53fWE+WPWJk00ZyPpD9nVkf6WGV7rY/0pPUwPICYhgvc/Us3yRkJ0C1Jz4sArOZh2u8b9ZBeZKrqlo3A3UyQf43uMPkmwc206qkWiaI34g63NognK/vZA1s/Lv+3eSQjDvVPMklOrVH2/Was7CkWObUbIccfXRK10W6tPo8AxLz2xHfs853tiKj5+hpoeqvtmGseV/jRQ+SixVoREzD9H/8hf9W1/Q1fmk0E90WXftopPyC+BZcti5QgAAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>PointerTablePartCell</Name>
           <FullName>Pointer table part cell</FullName>
           <LatinName>PointerTablePartCell</LatinName>
@@ -31049,7 +31049,7 @@ FROM
             </TablePart>
           </ElementTableParts>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>PointerControl</Name>
           <FullName>Pointer control</FullName>
           <LatinName>PointerControl</LatinName>
@@ -31059,7 +31059,7 @@ FROM
           <GeneratedCode Zip="1">H4sIAAAAAAAACq1Uy27TQBTdW/I/XCIWDiCDBAvU4lZtWkIEtBXhsaiqamrfOkPcGTMzTlVQpQLiBxBiwQKxZAmoiIJov2H8R2j8SOykIFKYRSYz93XmnHttW7Z1+QKYZVvZBgD6gz7R39JX6Vt9qI/1kf6u3+lP6XN9or9kp/fpgT7UX9ODzTVOmULR4kwJHrm+HGWpm2zrwmXbSiRlIbRVf7b83zE+28THtupfG962kaEgCoMWD9DVb/SJ/pG+1D/1V32cvtBHs7ZlW4zsoIyJj9BVXJAQF1hwX5AAM+t6e3XrMfrK7SZbfkSkvFEHNOc07vGn/R4N2B69TSQf7NFVEaAYe1OjuWFbcbIVUR9iIhQlEWT5zk4TzEyQ8yznDQfIFCyb31uEBRGKG9NXmZsfpu8RFmKQ8WHSl/gHnAbQYdQc6FN0mrm5AGHWIxqo3ppAiUwRRTkDD65euTI78miRuLg/33g2BcgWZ1K5Nx/cubOycHd5f6ZRyVmHDRc9IHKP+eBsXoI4tzXBm4MxYOcKm9uRyzux2nOaMA9kl1BVRrltVNUgpwkz0ChL7w/5yWWWxsn/B31XcNfJgK7g7iNqiOQxCkVROusbzaEc0xco3wMeMFNjtob7DPmKfUL/EJXBX5SrSCRRjQ6VgAzGENyARIkZw6q1Lu6822ED3keHJVE0UrcSsz8ujuAKfYUB8AEKQQMsuiPr5tUYWRcj9JWzmCjFGWxl26V8mhZEKIGIUE62+hqPTUKIi90rb9xMxgqiwsPtolojAply8hqn+WQDdA+fJCgVeHC9Njul0y2kYU+NvK7VvBZxmwtsRdTvm9fdTJg/ZG3URFM2kv6YXR3qH5nhtT7Sn9O36QHEJETw/keqSd5IiG5Bak4ceCUH425L3E92kKmiWzoKdzJF8jF+wOiTBDtL41EtEkWLxO9vrhZNUPa3B7J+nvtt945CGO6eYZacWqXq+81a2FYocmwTQg47viZqpdtaPRoFjnnpqe3Y4znfI1Px8TPUdFE9NNM4rPSngcpHibUiJGL6OfpH/qpv+xu6Mp8M6qku+7ZVfEJ+AVcCjDPlCAAA</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>PointerTablePartCell</Name>
           <FullName>Pointer table part cell</FullName>
           <LatinName>PointerTablePartCell</LatinName>
@@ -32219,7 +32219,7 @@ FROM
         <ClearSpend Action="1">Clear</ClearSpend>
       </SpendFunctions>
       <Forms>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>PointerControl</Name>
           <FullName>Pointer control</FullName>
           <LatinName>PointerControl</LatinName>
@@ -32497,7 +32497,7 @@ FROM
             </TablePart>
           </ElementTableParts>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>PointerTablePartCell</Name>
           <LatinName>PointerTablePartCell</LatinName>
           <Desc>PointerTablePartCell</Desc>
@@ -56733,7 +56733,7 @@ FROM
           <Desc>Функції</Desc>
           <Type>Function</Type>
           <Lang>CSharp</Lang>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACs1X3U4bRxS+t+R3GHxlImt90ztCEDE/RXUAYae5qCo0Xh/MlvWOOzOuGyWR+JHKTdRKlFKpEq1a9QEMJapjivMKZ96omtn17pjFKSa06lztz5wz5/vO+c7ZzWaymeKDbIZEC4+wh3/gQO3jAM/xEt/gFV6p7/AXtYsDvFAH2FffqBP14yb+rg7wanjruMLyMvIqm3lQzGaymbbwggZZCSTwLerCstz5aGb4dN51WTuQXtCosC3ZoRziV8sQAKcS6iVWBwePcYB9dYB/6dDUPvZmtO+ANkG0qAukIhmnDZgP6lVO69pNNiMklZ5LXJ8KcXeI2cyLEGKrXfM9l0Rey56QD59tA4dHBI/UCV7gGQ7ULvbyQnKNQADl7nYVvpbToYPIj14cZJsHyf1nyaVeo3fFIp5iF//Ec+yOvgmgQ0wM+QnglVggpJO4LJASa7Yo9wQLnPLKJ4sFO3Tygiy1A7fKljzw62SW5MprzxY3cuRVYTSWsbH/hIM4bV21Ow6BFcTaRoFMDujaOf8arM9nwutXusbShUHF88AlVSp2yFoLgnXagEUfmhDIfI0xn6yIVegUyNPA+7INKwtzpB1dkVkStH2/YB0170qPBQ/jvY/miNqjvv+YujubZUbrG+AyXhdD07GWI4ZrQQV8cOU687QqI+N0kU4imR/M64h+0qINILN3d+CsQic/HfFsKKYNcEo3I7+RkbG2afBjiTFNZOjF2yJ5k7qIp+GiHerJ8Ix/wAC+AOMmSXjIPHn5kkyN97MBtB7bTFvHW6nS6wkIoc0XOWc8v85Zg9Om85gKz51vtQpk5MkS480CyeEpviF4jhfYxUscqD31muA7nR11iD0jpH3sTeVsHEn/sh7GYtArddKcs8ok1Bjb0aJzShyoBK2MfJSclq7WgoFvH2WRUgH5KfXbEFN6e/npVp1/j97+a638iu+wp/b0RLuLUizzm3WywNy27jdRzCsSmmQ2hn3vypgg2xM39aWn5fLq/JPF+y6NCsgF8EHnvUxr4MflEdP0QSkeUohH2NdjVp3gOV5hD/u6gKCTyNlCpKfDHPF1OGQ2wpd24CxfD932oduL8eB8TIUhZXq8pxQJU6FpaHdbLq3pREqs9fyeqVyrfQGuJPgznqlj7Kv9iMHrqCOU8bZbt807xHJqdvbwbZKn5FzDgeQJg6MVmxg7FfpVUrPDlf76SNnh93G0PXyr41e76gTPNqu05sM65TJ0vUV9AdMzpFgk+Bt28QwvsacO8Qq7RB1iV+3p5m5uc+N85iaPLvwOe2eY7Kt9daC+VYfq5IOiG+PzvdGFM8oObViZo3PLns//o+FqBk060lv0thYE9eo2DMdAWpAF02uI0BsXmHsP+pwbFWhYFPrbfvKmmWjWtLoIRHhMSlda+fbJ0XhOvk9Gt15DfEOe9a6plKZTlGLyDo9NHrvhL6rdaGI2R/4n8RgvNX7Nh/lt1JVteFGvHfPY9OmwOG7apumzAxim1+ZlbFlbkrValg+UpzBaEyBy9zelF32hNxAAAA==</GeneratedCode>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACsVXW08bRxR+t+T/MPjJRNb6pW+EIGIuteoAwk7zUFVovD6YLesdd2dcJyKRuEilD1ErUepKlWiVqj/AUKJuTDF/4cw/qmZ2vbtm7RRzaedpL3POfOc7c74zk06lU/lH6RQJBh6hh39iX+5jH8/wAt/jJV7KH/A3uYt9PJcH2JPfyo78eQP/kAd4OXg1TB7zMvQrnXqUT6fSqRa3nDopOgLcTWrCstj+ZGbwdd40WcsRllMvs03Rpi6Ev5bBAZcKqBVYDQw8xj725AH+raDJffRmlG+HNoA3qQmkLJhL6zDv1CourSk36RQXVFgmMW3K+e1DTKd2/BCbraptmSTwWrK4ePxiC1x4QvBIdvAcT7Evd9HLcuGqCDhQ19yqwEsx7TsI/Kjhgmi5TvT+RfSoxvBbPo8n2MW/8Ay7w38caBONITtBeAXmcGFELnOkwBpN6lqcOUap+NliLg6d7JCllmNW2JIFdo3Mkkxp9cXieoa8yQ1jGYv9F+yHaevK3XERxECsrufI5AFdW+fhw7qQ38tDhU528B1eaJxdPMYLhRL78juN8eABA74hggej4ssZ//mNKrdkjVD+yjFJhfJtstoEZ43WYdGGBjgiW2XMJkW+Au0cee5YX7eguDBHWsETmSVOy7ZzsaXmTWEx53E498kckXvUtp9Sc3ujxGhtHUzm1vjAdKzlkOGqUwYbTLHGLCVQgXGyXidRj5/072AnkiatA5m9vQNjBdrZ6YBnTTGtg1EYHflIRsbaJoMfS4zW04EXa5NkdeoCngaDtqkl/DX+JQawOWg3UcJ95snr12RqvJ91oLXQZjq2/M4oJM+Ac+Wk6Gyy7JrL6i5tGE8pt8wl5jZyJIMn+J7gGZ5jVxWP3JNvCV6phMhD9LSM7KM3lYlDj9Q79jHc/2okVpozVpiAKmPbqs6MggtUgCqGbJCPptqgOR1xfKkYD2UQn1O7BSGLN6841aiyHymx/7o83uEVenJP9fPbFEfMfHRpLDCzpSQmwFwU0CCzYdj3XgwTZHtihV96XiqtzD9bvO+tUQaxADaovJdoFexwe4Q03SnFAwrxCHvqkCE7eIaX6GFPbSBoRxUci0g1hDliKzhkNogv6cBYvg497kMpivZgfEq5JmV6vKcECVO+qW93Uy5jDYkUWPPVPVO5Wv0KTEHwVzyVx9iT+wGD16MOogyn3Vgpb4HlRM/08EOUp2hdzYFwIwaHd2xkbJTpN9GeHYzkgSNhhz+GaD38oPDLXdnB040KrdqwRl3hu96kNofpGZLPE/wdu3iKF+jJQ7zELpGH2JV7Stz1a2acz8zk6PxT6JVmsif35YE6osnOndCN8XkLdH5Wz1RmsYfenVBd8/VRNH7HjEMZ1MlwF40fEP7f7q47XRLcDcS1CU6tsgWDPpRUhJwWO8LVxAVm3oNAzA0rhE+QumlMrtqRaGitDYLwl0kUtpKe+MrB+SA6IA1PvRbxiNSqWVMJUUlQitE/PNZ5VLeePvbiSheyOXSdj25H+tZ0rktL8yLfGvqzbhT+5hg1TdEXBzBIb5yXsTs5VpUxzbSBuokYYy0ocPcPAPOMIbYRAAA=</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
         <Form Modified="0">
