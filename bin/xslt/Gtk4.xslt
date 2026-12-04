@@ -27,6 +27,13 @@ limitations under the License.
 */
   </xsl:template>
 
+  <xsl:template name="Function_FuncToField">
+    <xsl:choose>
+        <xsl:when test="Type = 'string'">FuncToField = "LOWER"</xsl:when>
+        <xsl:otherwise>FuncToField = "TO_CHAR", FuncToField_Param1 = "''"</xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
   <!-- Для задання значення поля -->
   <xsl:template name="FieldValue">
     <xsl:param name="ConfTypeName" />
@@ -169,6 +176,40 @@ limitations under the License.
                 ColumnViewColumn column = ColumnViewColumn.New("", factory);
                 form.Grid.AppendColumn(column);
             }
+  </xsl:template>
+
+  <xsl:template name="AddColumnImageLabel">
+    <xsl:param name="RowType" />
+    <xsl:param name="Field" />
+        <xsl:if test="$Field">
+            //Image+Label
+            {
+                SignalListItemFactory factory = SignalListItemFactory.New();
+                factory.OnSetup += (_, args) =&gt;
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    listItem.SetChild(ImageLabelTablePartCell.New());
+                };
+                factory.OnBind += (_, args) =&gt;
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.Child is ImageLabelTablePartCell cell &amp;&amp; listItem.Item is <xsl:value-of select="$RowType"/> row)
+                        (row.Update["#image+label"] = ()=&gt;
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["<xsl:value-of select="$Field/Name"/>"])
+                        ).Invoke(); <!-- Назва поля починається з #, так як це службове поле. Реальне поле не може так називатися -->
+                };
+                factory.OnUnbind += (_, args) =&gt;
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.Item is <xsl:value-of select="$RowType"/> row)
+                        row.Update["#image+label"] = null;
+                };
+                ColumnViewColumn column = ColumnViewColumn.New("<xsl:value-of select="$Field/Caption"/>", factory);
+                column.Resizable = true;
+                <xsl:if test="$Field/Size != '0'">column.FixedWidth = <xsl:value-of select="$Field/Size"/>;</xsl:if>
+                form.Grid.AppendColumn(column);
+            }
+        </xsl:if>
   </xsl:template>
 
   <xsl:template name="AddColumnSpend">
@@ -428,14 +469,16 @@ limitations under the License.
 
   <xsl:template name="AddColumnTreeExpander">
     <xsl:param name="RowType" />
-            //TreeExpander and Image
+    <xsl:param name="Field" />
+        <xsl:if test="$Field">
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =&gt;
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =&gt;
@@ -444,15 +487,14 @@ limitations under the License.
                     if (listItem.GetChild() is TreeExpander expander &amp;&amp; listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell &amp;&amp; treeRow.Item is <xsl:value-of select="$RowType"/> row &amp;&amp; !row.UniqueID.IsEmpty()) <!-- Для пустого рядка (InsertEmptyFirstRow) не виводиться іконка -->
-                            (row.Update["#tree_image"] = ()=&gt; <!-- Назва поля починається з #, так як це службове поле. Реальне поле не може так називатися -->
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell &amp;&amp; treeRow.Item is <xsl:value-of select="$RowType"/> row &amp;&amp; !row.UniqueID.IsEmpty()) <!-- Для пустого рядка (InsertEmptyFirstRow) не виводиться іконка -->
+                            (row.Update["#tree+image+label"] = ()=&gt; { <!-- Назва поля починається з #, так як це службове поле. Реальне поле не може так називатися -->
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["<xsl:value-of select="$Field/Name"/>"]);
                             }).Invoke();
                     }
                 };
@@ -461,13 +503,14 @@ limitations under the License.
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow &amp;&amp; treeRow.Item is <xsl:value-of select="$RowType"/> row)
-                        row.Update["#tree_image"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("<xsl:value-of select="$Field/Caption"/>", factory);
                 column.Resizable = true;
+                <xsl:if test="$Field/Size != '0'">column.FixedWidth = <xsl:value-of select="$Field/Size"/>;</xsl:if>
                 form.Grid.AppendColumn(column);
             }
+        </xsl:if>
   </xsl:template>
 
   <xsl:template name="AddColumnEmpty">
@@ -611,7 +654,98 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
               <xsl:otherwise>DirectoryRowJournal</xsl:otherwise>
           </xsl:choose>
       </xsl:variable>
+      <!-- Для функцій -->
+      <xsl:variable name="FieldsFilter" select="Fields/Field[Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'date' or Type = 'datetime' or Type = 'time']"/> <!-- Відфільтровані поля по типу даних -->
+      <xsl:variable name="DirectoryOwnerPointer"><xsl:if test="normalize-space($DirectoryOwner) != ''"><xsl:value-of select="substring-after($DirectoryOwner, '.')"/></xsl:if></xsl:variable>
     #region DIRECTORY "<xsl:value-of select="$DirectoryName"/>"
+    <xsl:if test="1=0"><!-- Відключено наразі -->
+    public static class <xsl:value-of select="$DirectoryName"/>_Function
+    {
+        public static List&lt;Where&gt; WhereClause(string searchText)  =&gt; [
+            <xsl:choose>
+                <xsl:when test="$FieldsFilter[IsSearch = '1']">
+                    <xsl:for-each select="$FieldsFilter[IsSearch = '1']">
+            //<xsl:value-of select="Name"/>
+            new Where(<xsl:if test="position() != 1">Comparison.OR, </xsl:if><xsl:value-of select="$DirectoryName"/>_Const.<xsl:value-of select="Name"/>, Comparison.LIKE, searchText) { <xsl:call-template name="Function_FuncToField" /> },
+                    </xsl:for-each>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:if test="$FieldsFilter[Name = 'Код']">
+            //Код
+            new Where(<xsl:value-of select="$DirectoryName"/>_Const.Код, Comparison.LIKE, searchText) { FuncToField = "LOWER" },
+                    </xsl:if>
+                    <xsl:if test="$FieldsFilter[Name = 'Назва']">
+            //Назва
+            new Where(<xsl:if test="$FieldsFilter[Name = 'Код']">Comparison.OR, </xsl:if><xsl:value-of select="$DirectoryName"/>_Const.Назва, Comparison.LIKE, searchText) { FuncToField = "LOWER" },
+                    </xsl:if>
+                </xsl:otherwise>
+            </xsl:choose>
+        ];
+
+        public static async Task OpenPageElement(bool IsNew, UniqueID? uniqueID = null, Action&lt;UniqueID?&gt;? сallBack_LoadRecords = null, Action&lt;UniqueID&gt;? сallBack_OnSelectPointer = null<xsl:if test="normalize-space($DirectoryOwner) != ''">, <xsl:value-of select="$DirectoryOwnerPointer"/>_Pointer? Власник = null</xsl:if>)
+        {
+            <xsl:value-of select="$DirectoryName"/>_Елемент page = <xsl:value-of select="$DirectoryName"/>_Елемент.New();
+            page.CallBack_LoadRecords = сallBack_LoadRecords;
+            page.CallBack_OnSelectPointer = сallBack_OnSelectPointer;
+
+            if (IsNew)
+            {
+                await page.Елемент.New();
+                <xsl:if test="normalize-space($DirectoryOwner) != ''">
+                    if (Власник != null) page.ВласникДляНового = Власник;
+                </xsl:if>
+            }
+            else if (uniqueID == null || !await page.Елемент.Read(uniqueID))
+            {
+                await Message.Info(Program.BasicForm, "Не вдалось прочитати!");
+                return;
+            }
+
+            Program.BasicForm?.NotebookFunc.CreatePage(page.Caption, page);
+            await page.SetValue();
+        }
+
+        public static async Task OpenPageList(UniqueID? uniqueID = null, ConfigurationDirectories.HierarchicalContentType? allowedContentSelection = null, UniqueID? openFolder = null, Action&lt;UniqueID&gt;? сallBack_OnSelectPointer = null<xsl:if test="normalize-space($DirectoryOwner) != ''">, <xsl:value-of select="$DirectoryOwnerPointer"/>_Pointer? Власник = null</xsl:if>)
+        {
+            <xsl:value-of select="$DirectoryName"/>_Список page = <xsl:value-of select="$DirectoryName"/>_Список.New();
+            page.AllowedContentSelection  = allowedContentSelection;
+            page.OpenFolder = openFolder;
+            page.DirectoryPointerItem = uniqueID;
+            page.CallBack_OnSelectPointer = сallBack_OnSelectPointer;
+            <xsl:if test="normalize-space($DirectoryOwner) != ''">
+                if (Власник != null) page.Власник.Pointer = Власник;
+            </xsl:if>
+            Program.BasicForm?.NotebookFunc.CreatePage(<xsl:value-of select="$DirectoryName"/>_Const.FULLNAME, page);
+            await page.SetValue();
+        }
+
+        public static async Task SetDeletionLabel(UniqueID uniqueID)
+        {
+            <xsl:value-of select="$DirectoryName"/>_Pointer Вказівник = new(uniqueID);
+            bool? label = await Вказівник.GetDeletionLabel();
+            if (label.HasValue) await Вказівник.SetDeletionLabel(!label.Value);
+        }
+
+        public static async Task&lt;UniqueID?&gt; Copy(UniqueID uniqueID)
+        {
+            <xsl:value-of select="$DirectoryName"/>_Object Обєкт = new();
+            if (await Обєкт.Read(uniqueID))
+            {
+                <xsl:value-of select="$DirectoryName"/>_Object Новий = await Обєкт.Copy(true);
+                await Новий.Save();
+                <xsl:for-each select="TabularParts/TablePart">
+                    await Новий.<xsl:value-of select="Name"/>_TablePart.Save(false); // Таблична частина "<xsl:value-of select="Name"/>"
+                </xsl:for-each>
+                return Новий.UniqueID;
+            }
+            else
+            {
+                await Message.Info(Program.BasicForm, "Не вдалось прочитати!");
+                return null;
+            }
+        }
+    }
+    </xsl:if>
         <xsl:for-each select="TabularLists/TabularList">
             <xsl:variable name="TabularListName" select="Name"/>
     public static class <xsl:value-of select="$DirectoryName"/>_<xsl:value-of select="$TabularListName"/>
@@ -626,12 +760,13 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
                 <xsl:when test="$DirectoryType = 'Hierarchical'">
                     <xsl:call-template name="AddColumnTreeExpander">
                         <xsl:with-param name="RowType" select="$RowType"/>
+                        <xsl:with-param name="Field" select="Fields/Field[position() = 1]" />
                     </xsl:call-template>
 
                     <xsl:call-template name="AddColumnLabelTree">
                         <xsl:with-param name="ConfTypeName"><xsl:value-of select="$DirectoryName"/></xsl:with-param>
                         <xsl:with-param name="RowType" select="$RowType"/>
-                        <xsl:with-param name="Fields" select="Fields/Field" />
+                        <xsl:with-param name="Fields" select="Fields/Field[position() &gt; 1]" />
                     </xsl:call-template>
 
                     <xsl:call-template name="AddColumnLabelTree">
@@ -641,14 +776,15 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:otherwise>
-                    <xsl:call-template name="AddColumnImage">
+                    <xsl:call-template name="AddColumnImageLabel">
                         <xsl:with-param name="RowType" select="$RowType"/>
+                        <xsl:with-param name="Field" select="Fields/Field[position() = 1]" />
                     </xsl:call-template>
 
                     <xsl:call-template name="AddColumnLabel">
                         <xsl:with-param name="ConfTypeName"><xsl:value-of select="$DirectoryName"/></xsl:with-param>
                         <xsl:with-param name="RowType" select="$RowType"/>
-                        <xsl:with-param name="Fields" select="Fields/Field" />
+                        <xsl:with-param name="Fields" select="Fields/Field[position() &gt; 1]" />
                     </xsl:call-template>
 
                     <xsl:call-template name="AddColumnLabel">
@@ -943,16 +1079,17 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Доку
     {
         public static void AddColumn(DocumentFormJournalBase form)
         {
-            <xsl:call-template name="AddColumnImage">
-                <xsl:with-param name="RowType">DocumentRowJournal</xsl:with-param>
-            </xsl:call-template>
-
             <xsl:call-template name="AddColumnSpend" />
+
+            <xsl:call-template name="AddColumnImageLabel">
+                <xsl:with-param name="RowType">DocumentRowJournal</xsl:with-param>
+                <xsl:with-param name="Field" select="Fields/Field[position() = 1]" />
+            </xsl:call-template>
 
             <xsl:call-template name="AddColumnLabel">
                 <xsl:with-param name="ConfTypeName"><xsl:value-of select="$DocumentName"/></xsl:with-param>
                 <xsl:with-param name="RowType">DocumentRowJournal</xsl:with-param>
-                <xsl:with-param name="Fields" select="Fields/Field" />
+                <xsl:with-param name="Fields" select="Fields/Field[position() &gt; 1]" />
             </xsl:call-template>
 
             <xsl:call-template name="AddColumnLabel">

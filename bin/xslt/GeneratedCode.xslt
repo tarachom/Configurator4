@@ -608,7 +608,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Конс
             
             public const string TABLE = "<xsl:value-of select="Table"/>";
             <xsl:for-each select="Fields/Field">
-            public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+            public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
             public List&lt;Record&gt; Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -774,19 +774,18 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
       <xsl:variable name="DirectoryName" select="Name"/>
       <xsl:variable name="DirectoryTable" select="Table"/>
     #region DIRECTORY "<xsl:value-of select="$DirectoryName"/>"
-    public static class <xsl:value-of select="$DirectoryName"/>_Const
+    public class <xsl:value-of select="$DirectoryName"/>_Const : DirectoryConst
     {
         public const string TABLE = "<xsl:value-of select="Table"/>";
         public const string TYPE = "<xsl:value-of select="$DirectoryName"/>"; /* Назва вказівника */
         public const string POINTER = "Довідники.<xsl:value-of select="$DirectoryName"/>"; /* Повна назва вказівника */
         public const string FULLNAME = "<xsl:value-of select="normalize-space(FullName)"/>"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = <xsl:text>[</xsl:text>
           <xsl:for-each select="Fields/Field[IsPresentation=1]">
             <xsl:text>"</xsl:text><xsl:value-of select="NameInTable"/><xsl:text>", </xsl:text>
           </xsl:for-each>];
         <xsl:for-each select="Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
     }
 
     public class <xsl:value-of select="$DirectoryName"/>_Object : DirectoryObject
@@ -1069,7 +1068,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
 
         public const string TABLE = "<xsl:value-of select="Table"/>";
         <xsl:for-each select="Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
 
         public <xsl:value-of select="$DirectoryName"/>_Object Owner { get; private set; }
         
@@ -1358,22 +1357,19 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Доку
       <xsl:variable name="DocumentName" select="Name"/>
       <xsl:variable name="DocumentTable" select="Table"/>
     #region DOCUMENT "<xsl:value-of select="$DocumentName"/>"
-    public static class <xsl:value-of select="$DocumentName"/>_Const
+    public class <xsl:value-of select="$DocumentName"/>_Const : DocumentConst
     {
         public const string TABLE = "<xsl:value-of select="Table"/>";
         public const string TYPE = "<xsl:value-of select="$DocumentName"/>"; /* Назва вказівника */
         public const string POINTER = "Документи.<xsl:value-of select="$DocumentName"/>"; /* Повна назва вказівника */
         public const string FULLNAME = "<xsl:value-of select="normalize-space(FullName)"/>"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = <xsl:text>[</xsl:text>
           <xsl:for-each select="Fields/Field[IsPresentation=1]">
             <xsl:text>"</xsl:text><xsl:value-of select="NameInTable"/><xsl:text>", </xsl:text>
           </xsl:for-each>];
         
         <xsl:for-each select="Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
     }
 
     public class <xsl:value-of select="$DocumentName"/>_Object : DocumentObject
@@ -1475,6 +1471,13 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Доку
         {
             <xsl:choose>
                 <xsl:when test="normalize-space(SpendFunctions/Spend) != '' and SpendFunctions/Spend[@Action = '1']">
+                <!--<xsl:if test="count(TabularParts/TablePart) &gt; 0"> //Перевірка чи прочитані всі таб частини перед проведенням 
+                {
+                  <xsl:for-each select="TabularParts/TablePart">
+                    if (!<xsl:value-of select="concat(Name, '_TablePart')"/>.IsRead) throw new Exception("<xsl:value-of select="Name"/> not read!");
+                  </xsl:for-each>
+                }
+                </xsl:if>-->
             await BaseAddIgnoreDocumentList();
             bool spend = await <xsl:value-of select="$DocumentName"/>_SpendTheDocument.<xsl:value-of select="SpendFunctions/Spend"/>(this);
             if (!spend) await ClearRegAccum();
@@ -1591,7 +1594,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Доку
         public async Task&lt;(bool? Spend, DateTime SpendDate)&gt; GetSpend() =&gt; await base.BaseGetSpend();
         public async Task&lt;bool&gt; SpendTheDocument(DateTime spendDate)
         {
-            <xsl:value-of select="$DocumentName"/>_Object? obj = await GetDocumentObject();
+            <xsl:value-of select="$DocumentName"/>_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null &amp;&amp; await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -1692,7 +1695,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Доку
 
         public const string TABLE = "<xsl:value-of select="Table"/>";
         <xsl:for-each select="Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
 
         public <xsl:value-of select="$DocumentName"/>_Object Owner { get; private set; }
         
@@ -2031,13 +2034,13 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
     <xsl:for-each select="Configuration/RegistersInformation/RegisterInformation">
        <xsl:variable name="RegisterName" select="Name"/>
     #region REGISTER "<xsl:value-of select="$RegisterName"/>"
-    public static class <xsl:value-of select="$RegisterName"/>_Const
+    public class <xsl:value-of select="$RegisterName"/>_Const
     {
+        public const string TABLE = "<xsl:value-of select="Table"/>";
         public const string TYPENAME = "РегістриВідомостей.<xsl:value-of select="$RegisterName"/>";
         public const string FULLNAME = "<xsl:value-of select="normalize-space(FullName)"/>";
-        public const string TABLE = "<xsl:value-of select="Table"/>";
         <xsl:for-each select="(DimensionFields|ResourcesFields|PropertyFields)/Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
     }
 
     public class <xsl:value-of select="$RegisterName"/>_RecordsSet : RegisterInformationRecordsSet
@@ -2363,17 +2366,17 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
       <xsl:variable name="RegisterName" select="Name"/>
       <xsl:variable name="Table" select="Table"/>
     #region REGISTER "<xsl:value-of select="$RegisterName"/>"
-    public static class <xsl:value-of select="$RegisterName"/>_Const
+    public class <xsl:value-of select="$RegisterName"/>_Const
     {
+        public const string TABLE = "<xsl:value-of select="Table"/>";
         public const string TYPENAME = "РегістриНакопичення.<xsl:value-of select="$RegisterName"/>";
         public const string FULLNAME = "<xsl:value-of select="normalize-space(FullName)"/>";
-        public const string TABLE = "<xsl:value-of select="Table"/>";
 		    public static readonly string[] AllowDocumentSpendTable = [<xsl:for-each select="AllowDocumentSpend/Name">
 			  <xsl:variable name="AllowDocumentSpendName" select="."/>
         <xsl:text>"</xsl:text><xsl:value-of select="$Documents/Document[Name = $AllowDocumentSpendName]/Table"/><xsl:text>", </xsl:text></xsl:for-each>];
 		    public static readonly string[] AllowDocumentSpendType = [<xsl:for-each select="AllowDocumentSpend/Name"><xsl:text>"</xsl:text><xsl:value-of select="."/><xsl:text>", </xsl:text></xsl:for-each>];
         <xsl:for-each select="(DimensionFields|ResourcesFields|PropertyFields)/Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
     }
 	
     public class <xsl:value-of select="$RegisterName"/>_RecordsSet : RegisterAccumulationRecordsSet
@@ -2521,7 +2524,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
         
         public const string TABLE = "<xsl:value-of select="Table"/>";
         <xsl:for-each select="Fields/Field">
-        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>";</xsl:for-each>
+        public const string <xsl:value-of select="Name"/> = "<xsl:value-of select="NameInTable"/>"; /* Тип даних: <xsl:value-of select="Type"/> -&gt; <xsl:call-template name="FieldType" /> */</xsl:for-each>
         public List&lt;Record&gt; Records { get; set; } = [];
     
         public async Task Read()

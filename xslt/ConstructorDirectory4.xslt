@@ -514,6 +514,7 @@ using AccountingSoftware;
 using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
 using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
 using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Перелічення;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DirectoryName"/>_Функції;
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
@@ -856,6 +857,11 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }
     </xsl:template>

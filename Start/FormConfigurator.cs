@@ -295,7 +295,7 @@ public partial class FormConfigurator : InterfaceGtk4.FormConfigurator
 
     protected override async Task Processing()
     {
-        PageProcessing page = Configurator.PageProcessing.New();
+        PageProcessing page = PageProcessing.New();
         NotebookFunc?.CreatePage("Обробки", page);
 
         page.SetValue();
