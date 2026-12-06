@@ -38,6 +38,7 @@ public partial class FormItem
 {
     [Connect("dropdown_type_form")] DropDownControl dropdownTypeForm;
     [Connect("dropdown_lang")] DropDownControl dropdownLang;
+    [Connect("check_abstract")] CheckButton checkAbstract;
 
     [Connect("stack_main")] Stack stackMain;
     [Connect("box_element_settings")] Box boxElementSettings;
@@ -179,6 +180,7 @@ public partial class FormItem
 
         dropdownTypeForm.Value = ConfForm.Type.ToString();
         dropdownLang.Value = ConfForm.Lang.ToString();
+        checkAbstract.Active = ConfForm.Abstract;
         codeviewCode.Value = ConfForm.GeneratedCode;
     }
 
@@ -190,6 +192,7 @@ public partial class FormItem
         ConfFormOriginal.TabularList = dropdownTabularlist.Value;
         ConfFormOriginal.Type = ConfForm.Type;
         ConfFormOriginal.Lang = ConfForm.Lang;
+        ConfFormOriginal.Abstract = checkAbstract.Active;
 
         formElementSettings.GetValue(ConfFormOriginal);
     }
@@ -312,7 +315,8 @@ public partial class FormItem
 
         nodeOwner.AppendChild(xmlDoc.CreateNode("Name", name));
         nodeOwner.AppendChild(xmlDoc.CreateNode("LatinName", latinName));
-        nodeOwner.AppendChild(xmlDoc.CreateNode("Alias", Configuration.GetShortGuid()));
+        nodeOwner.AppendChild(xmlDoc.CreateNode("Abstract", checkAbstract.Active.ToString()));
+        nodeOwner.AppendChild(xmlDoc.CreateNode("Alias", Configuration.GetShortGuid())); //??? видалити
 
         if (IsList())
         {

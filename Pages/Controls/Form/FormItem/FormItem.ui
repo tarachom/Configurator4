@@ -42,6 +42,15 @@
                         <property name="halign">start</property>
                     </object>
                 </child>
+
+                <!-- Галочка Абстрактний -->
+                <child>
+                    <object class="GtkCheckButton" id="check_abstract">
+                        <property name="label">Абстрактний</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">20</property>
+                    </object>
+                </child>
             </object>
         </child>
 

@@ -1172,6 +1172,11 @@ public partial class <xsl:value-of select="$DocumentName"/>_ШвидкийВиб
         <xsl:variable name="DocumentName" select="Document/Name"/>
         <xsl:variable name="DocumentLatinName" select="Document/LatinName"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Document/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
 /*     
         <xsl:value-of select="$DocumentName"/>_PointerControl.cs
         PointerControl
@@ -1182,9 +1187,12 @@ using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;PointerControl&gt;("<xsl:value-of select="$DocumentLatinName"/>_PointerControl")]
-public partial class <xsl:value-of select="$DocumentName"/>_PointerControl : PointerControl
+[GObject.Subclass&lt;PointerControl&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentLatinName"/>_PointerControl")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_PointerControl : PointerControl
 {
+    <xsl:if test="$IsAbstract = 'False'">
+    public static <xsl:value-of select="$DocumentName"/>_PointerControl New() =&gt; NewWithProperties([]);
+    </xsl:if>
     event EventHandler&lt;<xsl:value-of select="$DocumentName"/>_Pointer&gt;? PointerChanged;
 
     partial void Initialize()
@@ -1193,8 +1201,6 @@ public partial class <xsl:value-of select="$DocumentName"/>_PointerControl : Poi
         Caption = $"{<xsl:value-of select="$DocumentName"/>_Const.FULLNAME}:";
         PointerChanged += async (_, pointer) =&gt; Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
     }
-
-    public static <xsl:value-of select="$DocumentName"/>_PointerControl New() =&gt; NewWithProperties([]);
 
     <xsl:value-of select="$DocumentName"/>_Pointer pointer = new();
     public <xsl:value-of select="$DocumentName"/>_Pointer Pointer
@@ -1218,9 +1224,9 @@ public partial class <xsl:value-of select="$DocumentName"/>_PointerControl : Poi
         <xsl:value-of select="$DocumentName"/>_ШвидкийВибір page = <xsl:value-of select="$DocumentName"/>_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DocumentPointerItem = Pointer.UniqueID;
-        page.CallBack_OnSelectPointer = selectPointer =&gt;
+        page.CallBack_OnSelectPointer = x =&gt;
         {
-            Pointer = new <xsl:value-of select="$DocumentName"/>_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
 
@@ -1232,7 +1238,7 @@ public partial class <xsl:value-of select="$DocumentName"/>_PointerControl : Poi
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new <xsl:value-of select="$DocumentName"/>_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }
@@ -1251,6 +1257,11 @@ public partial class <xsl:value-of select="$DocumentName"/>_PointerControl : Poi
         <xsl:variable name="DocumentName" select="Document/Name"/>
         <xsl:variable name="DocumentLatinName" select="Document/LatinName"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Document/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
 /*     
         <xsl:value-of select="$DocumentName"/>_PointerTablePartCell.cs
         PointerTablePartCell
@@ -1262,11 +1273,12 @@ using AccountingSoftware;
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;PointerTablePartCell&gt;("<xsl:value-of select="$DocumentLatinName"/>_PointerTablePartCell")]
-public partial class <xsl:value-of select="$DocumentName"/>_PointerTablePartCell : PointerTablePartCell
+[GObject.Subclass&lt;PointerTablePartCell&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentLatinName"/>_PointerTablePartCell")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_PointerTablePartCell : PointerTablePartCell
 {
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DocumentName"/>_PointerTablePartCell New() =&gt; NewWithProperties([]);
-
+    </xsl:if>
     <xsl:value-of select="$DocumentName"/>_Pointer pointer = new();
     public <xsl:value-of select="$DocumentName"/>_Pointer Pointer
     {
@@ -1280,7 +1292,7 @@ public partial class <xsl:value-of select="$DocumentName"/>_PointerTablePartCell
 
     public async Task GetPresentation() =&gt; Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
 
-    async Task PointerChange(UniqueID? p)
+    protected async Task PointerChange(UniqueID? p)
     {
         Pointer = new <xsl:value-of select="$DocumentName"/>_Pointer(p ?? new UniqueID());
         await GetPresentation();
@@ -1298,9 +1310,9 @@ public partial class <xsl:value-of select="$DocumentName"/>_PointerTablePartCell
         <xsl:value-of select="$DocumentName"/>_ШвидкийВибір page = <xsl:value-of select="$DocumentName"/>_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DocumentPointerItem = pointer.UniqueID;
-        page.CallBack_OnSelectPointer = async p =&gt; 
+        page.CallBack_OnSelectPointer = async x =&gt; 
         {
-            await PointerChange(p);
+            await PointerChange(x);
             AfterSelectFunc?.Invoke();
         };
 

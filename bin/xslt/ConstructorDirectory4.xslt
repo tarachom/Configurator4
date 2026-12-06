@@ -1287,6 +1287,14 @@ partial class <xsl:value-of select="$DirectoryName"/>_Список : DirectoryFo
         <xsl:variable name="DirectoryName" select="Directory/Name"/>
         <xsl:variable name="DirectoryLatinName" select="Directory/LatinName"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Directory/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
+        <!-- Додатова інформація для ієрархічного довідника -->
+        <xsl:variable name="DirectoryType" select="Directory/Type"/>
+
         <!-- Додатова інформація про підпорядкування довідника -->
         <xsl:variable name="DirectoryOwner" select="Directory/DirectoryOwner"/>
         <xsl:variable name="PointerFieldOwner" select="Directory/PointerFieldOwner"/>
@@ -1302,11 +1310,12 @@ using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;PointerControl&gt;("<xsl:value-of select="$DirectoryLatinName"/>_PointerControl")]
-public partial class <xsl:value-of select="$DirectoryName"/>_PointerControl : PointerControl
+[GObject.Subclass&lt;PointerControl&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryLatinName"/>_PointerControl")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_PointerControl : PointerControl
 {
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DirectoryName"/>_PointerControl New() =&gt; NewWithProperties([]);
-
+    </xsl:if>
     event EventHandler&lt;<xsl:value-of select="$DirectoryName"/>_Pointer&gt;? PointerChanged;
 
     partial void Initialize()
@@ -1332,7 +1341,17 @@ public partial class <xsl:value-of select="$DirectoryName"/>_PointerControl : Po
     public <xsl:value-of select="$namePointer"/>_Pointer Власник { get; set; } = new <xsl:value-of select="$namePointer"/>_Pointer();
     </xsl:if>
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
+    <xsl:if test="$DirectoryType = 'Hierarchical'">
+    /// &lt;summary&gt;
+    /// Відкрита папка. Використовується при загрузці дерева щоб приховати вітку
+    /// &lt;/summary&gt;
+    public UniqueID? OpenFolder { get; set; } = null;
+
+    /// &lt;summary&gt;
+    /// Дозволений тип вмісту для ієрархічних довідників
+    /// &lt;/summary&gt;
+    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; } = null;
+    </xsl:if>
 
     protected override async void OpenSelect(Button button, EventArgs args)
     {
@@ -1345,14 +1364,15 @@ public partial class <xsl:value-of select="$DirectoryName"/>_PointerControl : Po
         <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір page = <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =&gt;
+        page.CallBack_OnSelectPointer = x =&gt;
         {
-            Pointer = new <xsl:value-of select="$DirectoryName"/>_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
+        <xsl:if test="$DirectoryType = 'Hierarchical'">
+        page.OpenFolder = OpenFolder;
+        page.AllowedContentSelection = AllowedContentSelection;
+        </xsl:if>
         <xsl:if test="normalize-space($DirectoryOwner) != ''">
         page.Власник.Pointer = Власник;
         </xsl:if>
@@ -1364,7 +1384,7 @@ public partial class <xsl:value-of select="$DirectoryName"/>_PointerControl : Po
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new <xsl:value-of select="$DirectoryName"/>_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }
@@ -1382,6 +1402,11 @@ public partial class <xsl:value-of select="$DirectoryName"/>_PointerControl : Po
     <xsl:template name="DirectoryPointerTablePartCell">
         <xsl:variable name="DirectoryName" select="Directory/Name"/>
         <xsl:variable name="DirectoryLatinName" select="Directory/LatinName"/>
+
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Directory/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
 
         <!-- Додатова інформація для ієрархічного довідника -->
         <xsl:variable name="DirectoryType" select="Directory/Type"/>
@@ -1402,11 +1427,12 @@ using AccountingSoftware;
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;PointerTablePartCell&gt;("<xsl:value-of select="$DirectoryLatinName"/>_PointerTablePartCell")]
-public partial class <xsl:value-of select="$DirectoryName"/>_PointerTablePartCell : PointerTablePartCell
+[GObject.Subclass&lt;PointerTablePartCell&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryLatinName"/>_PointerTablePartCell")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_PointerTablePartCell : PointerTablePartCell
 {
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DirectoryName"/>_PointerTablePartCell New() =&gt; NewWithProperties([]);
-
+    </xsl:if>
     <xsl:value-of select="$DirectoryName"/>_Pointer pointer = new();
     public <xsl:value-of select="$DirectoryName"/>_Pointer Pointer
     {
@@ -1420,7 +1446,7 @@ public partial class <xsl:value-of select="$DirectoryName"/>_PointerTablePartCel
 
     public async Task GetPresentation() =&gt; Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
 
-    async Task PointerChange(UniqueID? p)
+    protected async Task PointerChange(UniqueID? p)
     {
         Pointer = new <xsl:value-of select="$DirectoryName"/>_Pointer(p ?? new UniqueID());
         await GetPresentation();
@@ -1446,9 +1472,9 @@ public partial class <xsl:value-of select="$DirectoryName"/>_PointerTablePartCel
         page.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Elements;
             </xsl:if>
         page.DirectoryPointerItem = pointer.UniqueID;
-        page.CallBack_OnSelectPointer = async p =&gt; 
+        page.CallBack_OnSelectPointer = async x =&gt; 
         {
-            await PointerChange(p);
+            await PointerChange(x);
             AfterSelectFunc?.Invoke();
         };
         <xsl:if test="normalize-space($DirectoryOwner) != ''">
