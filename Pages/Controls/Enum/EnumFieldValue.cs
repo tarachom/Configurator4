@@ -29,7 +29,7 @@ using InterfaceGtk4;
 namespace Configurator;
 
 /// <summary>
-/// 
+/// Значення перелічення
 /// </summary>
 [Subclass<Box>("EnumFieldValue")]
 [Template<AssemblyResource>("EnumFieldValue.ui")]

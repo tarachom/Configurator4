@@ -107,7 +107,6 @@ public partial class DocumentDataTree : DataTree
                     {
                         Popover popover = Popover.New();
                         popover.SetParent(button);
-
                         popover.Show();
                     }
                     break;
@@ -208,10 +207,8 @@ public partial class DocumentDataTree : DataTree
             Delete = async (_, rows) =>
             {
                 if (await Message.Request(Program.BasicForm, "Питання", $"Видалити?") == Message.YesNo.Yes)
-                {
                     foreach (var row in rows)
                         Delete(row);
-                }
             },
         }).Fill();
 

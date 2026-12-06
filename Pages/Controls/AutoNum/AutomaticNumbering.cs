@@ -28,7 +28,7 @@ using AccountingSoftware;
 namespace Configurator;
 
 /// <summary>
-/// Автоматична нумерація
+/// Автоматична нумерація, базовий абстрактний клас
 /// </summary>
 [Subclass<Box>("AutomaticNumbering")]
 [Template<AssemblyResource>("AutomaticNumbering.ui")]

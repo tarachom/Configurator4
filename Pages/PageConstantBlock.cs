@@ -28,7 +28,7 @@ using AccountingSoftware;
 namespace Configurator;
 
 /// <summary>
-/// Сторінка перелічення
+/// Сторінка блоку констант
 /// </summary>
 [GObject.Subclass<FormPageConfigurator>(nameof(PageConstantBlock))]
 partial class PageConstantBlock : FormPageConfigurator

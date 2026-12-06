@@ -68,6 +68,9 @@ public partial class RenameTableOrColumn
     /// </summary>
     public Func<Task<(bool, List<string>)>>? RenameFunc { get; set; } = null;
 
+    /// <summary>
+    /// Функція зворотнього виклику
+    /// </summary>
     public Action<string>? CallBack_Update { get; set; } = null;
 
     /// <summary>
@@ -79,6 +82,9 @@ public partial class RenameTableOrColumn
         set => entryOldName.SetText(value);
     }
 
+    /// <summary>
+    /// Нова назва
+    /// </summary>
     public string NewName
     {
         get => entryNewName.GetText();

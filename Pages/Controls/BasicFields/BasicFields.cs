@@ -33,6 +33,7 @@ namespace Configurator;
 ///     Повна назва
 ///     Таблиця або поле
 ///     Опис
+///     Латинська назва
 /// 
 /// Використовується для довідника, документу, поля і т.д.
 /// </summary>
@@ -102,36 +103,54 @@ public partial class BasicFields
     /// </summary>
     public void HideTableOrColumn() => labelTableOrColumn.Visible = boxTableOrColumn.Visible = false;
 
+    /// <summary>
+    /// Назва
+    /// </summary>
     public string ItemName
     {
         get => entryItemName.GetText();
         set => entryItemName.SetText(value);
     }
 
+    /// <summary>
+    /// Повна назва
+    /// </summary>
     public string FullName
     {
         get => entryFullName.GetText();
         set => entryFullName.SetText(value);
     }
 
+    /// <summary>
+    /// Заголовок для поля "Таблиця або поле"
+    /// </summary>
     public string TableOrColumnLabel
     {
         get => labelTableOrColumn.GetText();
         set => labelTableOrColumn.SetText(value);
     }
 
+    /// <summary>
+    /// Таблиця або поле
+    /// </summary>
     public string TableOrColumn
     {
         get => entryTableOrColumn.GetText();
         set => entryTableOrColumn.SetText(value);
     }
 
+    /// <summary>
+    /// Опис
+    /// </summary>
     public string Desc
     {
         get => textviewDesc.Buffer?.Text ?? string.Empty;
         set => textviewDesc.Buffer?.Text = value;
     }
 
+    /// <summary>
+    /// Латинська назва
+    /// </summary>
     public string LatinName
     {
         get => entryLatinName.GetText();

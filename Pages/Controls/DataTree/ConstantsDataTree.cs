@@ -51,7 +51,7 @@ public partial class ConstantsDataTree : DataTree
                     }
                 case "TablePartField" when row.Obj is ConfigurationField field && row.ParentObj is ConfigurationTablePart tablePart:
                     {
-                        await OpenPageField(false, tablePart.Fields, field, new(ConfiguratorItemOwnerType.TablePart, tablePart , Owner));
+                        await OpenPageField(false, tablePart.Fields, field, new(ConfiguratorItemOwnerType.TablePart, tablePart, Owner));
                         break;
                     }
                 default:
@@ -146,10 +146,8 @@ public partial class ConstantsDataTree : DataTree
             Delete = async (_, rows) =>
             {
                 if (await Message.Request(Program.BasicForm, "Питання", "Видалити?") == Message.YesNo.Yes)
-                {
                     foreach (var row in rows)
                         Delete(row);
-                }
             },
         }).Fill();
 

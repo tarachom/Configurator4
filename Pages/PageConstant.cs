@@ -28,7 +28,7 @@ using AccountingSoftware;
 namespace Configurator;
 
 /// <summary>
-/// Сторінка перелічення
+/// Сторінка константи
 /// </summary>
 [GObject.Subclass<FormPageConfigurator>(nameof(PageConstant))]
 partial class PageConstant : FormPageConfigurator
@@ -58,13 +58,14 @@ partial class PageConstant : FormPageConfigurator
     {
         //Основні поля
         vBox.Append(basicFields);
-
-        //Тип даних
-        vBox.Append(field);
     }
 
     protected override void CreateEnd(Box vBox)
     {
+        //Тип даних
+        vBox.Append(field);
+
+        //Інші дані
         vBox.Append(dataTree);
     }
 

@@ -250,9 +250,8 @@ public partial class DataTabularList
         public CheckTablePartCell SortField { get; } = CheckTablePartCell.New();
         public DropDownTablePartCell SortDirection { get; } = DropDownTablePartCell.NewWithValues(new Dictionary<string, string>
         {
-            { "Asc", "Asc" },
-            { "Desc", "Desc" }
-        }, false);
+            { "Desc", "Зворотнє" }
+        });
     }
 
     #endregion
@@ -367,7 +366,6 @@ public partial class DataTabularList
             {
                 if (args.Object is not ListItem listItem) return;
                 var cell = CheckTablePartCell.New();
-
                 cell.Halign = Align.Center;
 
                 listItem.Child = cell;
@@ -380,7 +378,15 @@ public partial class DataTabularList
 
                 cell.OnСhanged = () => row.Visible = cell.Value;
                 (row.Сhanged_Visible = () => cell.Value = row.Visible).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not CheckTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Visible = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("", factory);
             column.Resizable = true;
@@ -405,7 +411,13 @@ public partial class DataTabularList
                 if (listItem.Item is not ItemRow row) return;
 
                 (row.Сhanged_Name = () => cell.SetText(row.Name)).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                row.Сhanged_Name = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
             column.FixedWidth = 200;
@@ -432,7 +444,15 @@ public partial class DataTabularList
 
                 cell.OnСhanged = () => row.Caption = cell.Value;
                 (row.Сhanged_Caption = () => cell.Value = row.Caption).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Caption = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Заголовок", factory);
             column.FixedWidth = 300;
@@ -460,7 +480,15 @@ public partial class DataTabularList
 
                 cell.OnСhanged = () => row.Size = (uint)cell.Value;
                 (row.Сhanged_Size = () => cell.Value = (int)row.Size).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not IntegerTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Size = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Розмір", factory);
             column.Resizable = true;
@@ -491,7 +519,15 @@ public partial class DataTabularList
                     if (SorterChangedOnOff) Sorter.Changed(SorterChange.Different);
                 };
                 (row.Сhanged_SortNum = () => cell.Value = row.SortNum).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not IntegerTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_SortNum = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Порядок", factory);
             column.Resizable = true;
@@ -523,7 +559,19 @@ public partial class DataTabularList
                 (row.Сhanged_SortField = () => cell.SortField.Value = row.SortField).Invoke();
 
                 cell.SortDirection.OnСhanged = () => row.SortDirection = cell.SortDirection.Value == "Desc";
-                (row.Сhanged_SortDirection = () => cell.SortDirection.Value = row.SortDirection ? "Desc" : "Asc").Invoke();
+                (row.Сhanged_SortDirection = () => cell.SortDirection.Value = row.SortDirection ? "Desc" : "").Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not GroupSort cell) return;
+                if (listItem.Item is not ItemRowFields row) return;
+
+                cell.SortField.OnСhanged = null;
+                row.Сhanged_SortField = null;
+
+                cell.SortDirection.OnСhanged = null;
+                row.Сhanged_SortDirection = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Сортування", factory);
             column.Resizable = true;
@@ -538,7 +586,6 @@ public partial class DataTabularList
             {
                 if (args.Object is not ListItem listItem) return;
                 var cell = CheckTablePartCell.New();
-
                 cell.Halign = Align.Center;
 
                 listItem.Child = cell;
@@ -551,7 +598,15 @@ public partial class DataTabularList
 
                 cell.OnСhanged = () => row.FilterField = cell.Value;
                 (row.Сhanged_FilterField = () => cell.Value = row.FilterField).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not CheckTablePartCell cell) return;
+                if (listItem.Item is not ItemRowFields row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_FilterField = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Фільтр", factory);
             column.Resizable = true;
@@ -576,6 +631,13 @@ public partial class DataTabularList
                 if (listItem.Item is not ItemRowFields row) return;
 
                 (row.Сhanged_Type = () => cell.SetText(row.Type)).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Item is not ItemRowFields row) return;
+
+                row.Сhanged_Type = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Тип", factory);
             column.FixedWidth = 300;
@@ -610,6 +672,15 @@ public partial class DataTabularList
                 cell.OnСhanged = () => row.Type = cell.Value;
                 (row.Сhanged_Type = () => cell.Value = row.Type).Invoke();
             };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not DropDownTablePartCell cell) return;
+                if (listItem.Item is not ItemRowExtraFields row) return;
+
+                cell.OnСhanged = null;
+                row.Сhanged_Type = null;
+            };
             ColumnViewColumn column = ColumnViewColumn.New("Тип", factory);
             column.Resizable = true;
 
@@ -634,6 +705,15 @@ public partial class DataTabularList
 
                 cell.OnСhanged = () => row.Value = cell.Value;
                 (row.Сhanged_Value = () => cell.Value = row.Value).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
+                if (listItem.Item is not ItemRowExtraFields row) return;
+
+                cell.OnСhanged = null;
+                row.Сhanged_Value = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Значення", factory);
             column.FixedWidth = 300;
@@ -665,6 +745,11 @@ public partial class DataTabularList
         }
     }
 
+    /// <summary>
+    /// Переміщення вверх/вниз
+    /// </summary>
+    /// <param name="columnView">Список</param>
+    /// <param name="isUp">Напрямок</param>
     static void UpDown(ColumnView columnView, bool isUp)
     {
         if (columnView.GetModel() is SingleSelection model && model.SelectedItem is ItemRow currentRow)

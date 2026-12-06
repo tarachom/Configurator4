@@ -28,6 +28,9 @@ using InterfaceGtk4;
 
 namespace Configurator;
 
+/// <summary>
+/// Тип регістру накопичення
+/// </summary>
 [Subclass<Box>("RegAccumType")]
 [Template<AssemblyResource>("RegAccumType.ui")]
 public partial class RegAccumType
@@ -45,7 +48,7 @@ public partial class RegAccumType
 
         buttonCreate.OnClicked += async (_, _) =>
         {
-            
+            //Реалізувати автоматичне створення таблиць розрахунків
         };
     }
 

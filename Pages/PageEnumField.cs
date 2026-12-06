@@ -28,7 +28,7 @@ using AccountingSoftware;
 namespace Configurator;
 
 /// <summary>
-/// Сторінка перелічення
+/// Сторінка поле перелічення
 /// </summary>
 [GObject.Subclass<FormPageConfigurator>(nameof(PageEnumField))]
 partial class PageEnumField : FormPageConfigurator

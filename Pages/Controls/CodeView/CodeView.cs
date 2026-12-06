@@ -59,9 +59,16 @@ public partial class CodeView
         return view;
     }
 
+    /// <summary>
+    /// Задає мову
+    /// </summary>
+    /// <param name="lang"></param>
     public void SetLanguage(string lang) =>
         SourceBuffer.SetLanguage(LanguageManager.New().GetLanguage(lang));
 
+    /// <summary>
+    /// Значення
+    /// </summary>
     public string Value
     {
         get => SourceBuffer.Text ?? "";

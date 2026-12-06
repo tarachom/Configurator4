@@ -258,7 +258,6 @@ public partial class FormElementSettings
             {
                 if (args.Object is not ListItem listItem) return;
                 var cell = CheckTablePartCell.New();
-
                 cell.Halign = Align.Center;
 
                 listItem.Child = cell;
@@ -271,7 +270,15 @@ public partial class FormElementSettings
 
                 cell.OnСhanged = () => row.Visible = cell.Value;
                 (row.Сhanged_Visible = () => cell.Value = row.Visible).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not CheckTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Visible = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("", factory);
             column.Resizable = true;
@@ -296,7 +303,13 @@ public partial class FormElementSettings
                 if (listItem.Item is not ItemRow row) return;
 
                 (row.Сhanged_Name = () => cell.SetText(row.Name)).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                row.Сhanged_Name = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
             column.FixedWidth = 200;
@@ -323,7 +336,15 @@ public partial class FormElementSettings
 
                 cell.OnСhanged = () => row.Caption = cell.Value;
                 (row.Сhanged_Caption = () => cell.Value = row.Caption).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Caption = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Заголовок", factory);
             column.FixedWidth = 300;
@@ -351,7 +372,15 @@ public partial class FormElementSettings
 
                 cell.OnСhanged = () => row.Size = (uint)cell.Value;
                 (row.Сhanged_Size = () => cell.Value = (int)row.Size).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not IntegerTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Size = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Розмір", factory);
             column.Resizable = true;
@@ -379,7 +408,15 @@ public partial class FormElementSettings
 
                 cell.OnСhanged = () => row.Height = (uint)cell.Value;
                 (row.Сhanged_Height = () => cell.Value = (int)row.Height).Invoke();
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not IntegerTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_Height = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Висота", factory);
             column.Resizable = true;
@@ -410,7 +447,15 @@ public partial class FormElementSettings
                     if (SorterChangedOnOff) Sorter.Changed(SorterChange.Different);
                 };
                 (row.Сhanged_SortNum = () => cell.Value = row.SortNum).Invoke();
+            };
+            factory.OnBind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not IntegerTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
 
+                cell.OnСhanged = null;
+                row.Сhanged_SortNum = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Порядок", factory);
             column.Resizable = true;
@@ -443,6 +488,15 @@ public partial class FormElementSettings
                 cell.OnСhanged = () => row.ReadOnly = cell.Value;
                 (row.Сhanged_ReadOnly = () => cell.Value = row.ReadOnly).Invoke();
             };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not CheckTablePartCell cell) return;
+                if (listItem.Item is not ItemRowFields row) return;
+
+                cell.OnСhanged = null;
+                row.Сhanged_ReadOnly = null;
+            };
             ColumnViewColumn column = ColumnViewColumn.New("Читання", factory);
             column.Resizable = true;
             //column.FixedWidth = 65;
@@ -467,6 +521,13 @@ public partial class FormElementSettings
                 if (listItem.Item is not ItemRowFields row) return;
 
                 (row.Сhanged_Type = () => cell.SetText(row.Type)).Invoke();
+            };
+            factory.OnBind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Item is not ItemRowFields row) return;
+
+                row.Сhanged_Type = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Тип", factory);
             column.FixedWidth = 300;
@@ -498,6 +559,11 @@ public partial class FormElementSettings
         }
     }
 
+    /// <summary>
+    /// Переміщення вверх/вниз
+    /// </summary>
+    /// <param name="columnView">Таблиця</param>
+    /// <param name="isUp">Напрямок</param>
     static void UpDown(ColumnView columnView, bool isUp)
     {
         if (columnView.GetModel() is SingleSelection model && model.SelectedItem is ItemRow currentRow)

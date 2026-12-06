@@ -29,7 +29,7 @@ using InterfaceGtk4;
 namespace Configurator;
 
 /// <summary>
-/// Поле
+/// Поле для контстанти
 /// </summary>
 [Subclass<Box>("ConstantField")]
 [Template<AssemblyResource>("ConstantField.ui")]
