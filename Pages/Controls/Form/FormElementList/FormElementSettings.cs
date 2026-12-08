@@ -448,7 +448,7 @@ public partial class FormElementSettings
                 };
                 (row.Сhanged_SortNum = () => cell.Value = row.SortNum).Invoke();
             };
-            factory.OnBind += (_, args) =>
+            factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
                 if (listItem.Child is not IntegerTablePartCell cell) return;
@@ -522,7 +522,7 @@ public partial class FormElementSettings
 
                 (row.Сhanged_Type = () => cell.SetText(row.Type)).Invoke();
             };
-            factory.OnBind += (_, args) =>
+            factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
                 if (listItem.Item is not ItemRowFields row) return;

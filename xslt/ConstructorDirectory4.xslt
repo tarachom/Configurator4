@@ -488,12 +488,87 @@ public partial class <xsl:value-of select="$DirectoryName"/>_ElementFields
 //
 -->
 
+    <xsl:template name="DirectoryElement_Interface">
+        <xsl:param name="FieldsTL" />
+        <xsl:param name="TabularPartsTL" />
+
+        <xsl:variable name="CountTabularParts" select="count($TabularPartsTL)" />
+        <xsl:variable name="InterfacePrefix"><xsl:if test="$CountTabularParts = 0">Small</xsl:if></xsl:variable>
+    #region Interface
+
+    FunctionForInterfaces.DirectoryElement<xsl:value-of select="$InterfacePrefix"/> Interface = FunctionForInterfaces.ForDirectory<xsl:value-of select="$InterfacePrefix"/>();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+        CreateStart(Interface.TopStartBox);
+        <xsl:if test="$CountTabularParts &gt; 0">CreateEnd(Interface.TopEndBox);</xsl:if>
+    }
+
+    void CreateStart(Box vBox)
+    {
+        <xsl:for-each select="$FieldsTL">
+            // <xsl:value-of select="Name"/>
+            <xsl:choose>
+                <xsl:when test="Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'date' or Type = 'datetime' or Type = 'time'">
+                    <xsl:choose>
+                        <xsl:when test="Type = 'string' and Multiline = '1'">
+                        <xsl:variable name="Size">
+                            <xsl:choose>
+                                <xsl:when test="Size != '0'"><xsl:value-of select="Size"/></xsl:when>
+                                <xsl:otherwise>500</xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:variable>
+                        <xsl:variable name="Height">
+                            <xsl:choose>
+                                <xsl:when test="Height != '0'"><xsl:value-of select="Height"/></xsl:when>
+                                <xsl:otherwise>200</xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:variable>
+            CreateFieldView(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>, <xsl:value-of select="$Size"/>, <xsl:value-of select="$Height"/>);
+                        </xsl:when>
+                        <xsl:otherwise>
+            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
+                        </xsl:otherwise>
+                    </xsl:choose>
+                </xsl:when>
+                <xsl:when test="Type = 'composite_pointer' or Type = 'boolean'">
+            CreateField(vBox, null, <xsl:value-of select="Name"/>);
+                </xsl:when>
+                <xsl:when test="Type = 'pointer'">
+            CreateField(vBox, null, <xsl:value-of select="Name"/>);
+                </xsl:when>
+                <xsl:when test="Type = 'enum'">
+            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
+                </xsl:when>
+            </xsl:choose>
+        </xsl:for-each>
+    }
+
+    <xsl:if test="$CountTabularParts &gt; 0">
+    void CreateEnd(Box vBox)
+    {
+        <xsl:for-each select="$TabularPartsTL">
+            // Таблична частина "<xsl:value-of select="Name"/>"
+            CreateTablePart(vBox, "<xsl:value-of select="Caption"/>", <xsl:value-of select="Name"/>);
+        </xsl:for-each>
+    }
+    </xsl:if>
+    
+    #endregion
+    </xsl:template>
+
     <!-- Елемент -->
     <xsl:template name="DirectoryElement">
         <xsl:variable name="DirectoryName" select="Directory/Name"/>
         <xsl:variable name="DirectoryLatinName" select="Directory/LatinName"/>
         <xsl:variable name="FieldsTL" select="Directory/ElementFields/Field"/>
         <xsl:variable name="TabularPartsTL" select="Directory/ElementTableParts/TablePart"/>
+
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Directory/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
 
         <!-- Додатова інформація для ієрархічного довідника -->
         <xsl:variable name="DirectoryType" select="Directory/Type"/>
@@ -505,6 +580,38 @@ public partial class <xsl:value-of select="$DirectoryName"/>_ElementFields
 /*
         <xsl:value-of select="$DirectoryName"/>_Елемент.cs
         Елемент
+
+        <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
+using Gtk;
+using InterfaceGtk4;
+using AccountingSoftware;
+
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Перелічення;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DirectoryName"/>_Функції;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_Елемент&gt;("<xsl:value-of select="$DirectoryLatinName"/>_Element")]
+public partial class <xsl:value-of select="$DirectoryName"/>_Елемент : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_Елемент
+{
+    partial void Initialize() { }
+
+    public static <xsl:value-of select="$DirectoryName"/>_Елемент New()
+    {
+        <xsl:value-of select="$DirectoryName"/>_Елемент element = NewWithProperties([]);
+        element.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return element;
+    }
+    <xsl:call-template name="DirectoryElement_Interface">
+        <xsl:with-param name="FieldsTL" select="$FieldsTL"/>
+        <xsl:with-param name="TabularPartsTL" select="$TabularPartsTL"/>
+    </xsl:call-template>
+}
+        </xsl:if>
 */
 
 using Gtk;
@@ -518,8 +625,8 @@ using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select=
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;DirectoryFormElement&gt;("<xsl:value-of select="$DirectoryLatinName"/>_Element")]
-partial class <xsl:value-of select="$DirectoryName"/>_Елемент : DirectoryFormElement
+[GObject.Subclass&lt;DirectoryFormElement&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryLatinName"/>_Element")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_Елемент : DirectoryFormElement
 {
     public <xsl:value-of select="$DirectoryName"/>_Object Елемент { get; init; } = new();
     <xsl:if test="normalize-space($DirectoryOwner) != ''">
@@ -537,6 +644,7 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
                 <xsl:otherwise>300</xsl:otherwise>
             </xsl:choose>
         </xsl:variable>
+        <xsl:text>protected </xsl:text>
         <xsl:choose>
             <xsl:when test="Type = 'string'">
                 <xsl:choose>
@@ -555,7 +663,7 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
                 <xsl:text>NumericControl </xsl:text><xsl:value-of select="Name"/> = NumericControl.New();
             </xsl:when>
             <xsl:when test="Type = 'boolean'">
-                <xsl:text>CheckButton </xsl:text><xsl:value-of select="Name"/> = CheckButton.NewWithLabel("<xsl:value-of select="Name"/>");
+                <xsl:text>CheckButton </xsl:text><xsl:value-of select="Name"/> = CheckButton.NewWithLabel("<xsl:value-of select="Caption"/>");
             </xsl:when>
             <xsl:when test="Type = 'date' or Type = 'datetime'">
                 <xsl:text>DateTimeControl </xsl:text><xsl:value-of select="Name"/> = DateTimeControl.New();
@@ -613,7 +721,7 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
             </xsl:choose>
         </xsl:variable>
         // Таблична частина "<xsl:value-of select="Name"/>"
-        <xsl:value-of select="$DirectoryName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/><xsl:text> </xsl:text><xsl:value-of select="Name"/> = <xsl:value-of select="$DirectoryName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/>.New();
+        <xsl:text>protected </xsl:text><xsl:value-of select="$DirectoryName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/><xsl:text> </xsl:text><xsl:value-of select="Name"/> = <xsl:value-of select="$DirectoryName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/>.New();
     </xsl:for-each>
     #endregion
 
@@ -676,75 +784,18 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
             <xsl:value-of select="Name"/>.Vexpand = false;
         </xsl:for-each>
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DirectoryName"/>_Елемент New()
     {
         <xsl:value-of select="$DirectoryName"/>_Елемент element = NewWithProperties([]);
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return element;
     }
-
-    #region Interface
-
-    FunctionForInterfaces.DirectoryElement Interface = FunctionForInterfaces.ForDirectory();
-
-    protected override void BuildInterface()
-    {
-        Append(Interface.MainBox);
-        CreateStart(Interface.TopStartBox);
-        CreateEnd(Interface.TopEndBox);
-    }
-
-    void CreateStart(Box vBox)
-    {
-        <xsl:for-each select="$FieldsTL">
-            // <xsl:value-of select="Name"/>
-            <xsl:choose>
-                <xsl:when test="Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'date' or Type = 'datetime' or Type = 'time'">
-                    <xsl:choose>
-                        <xsl:when test="Type = 'string' and Multiline = '1'">
-                        <xsl:variable name="Size">
-                            <xsl:choose>
-                                <xsl:when test="Size != '0'"><xsl:value-of select="Size"/></xsl:when>
-                                <xsl:otherwise>500</xsl:otherwise>
-                            </xsl:choose>
-                        </xsl:variable>
-                        <xsl:variable name="Height">
-                            <xsl:choose>
-                                <xsl:when test="Height != '0'"><xsl:value-of select="Height"/></xsl:when>
-                                <xsl:otherwise>200</xsl:otherwise>
-                            </xsl:choose>
-                        </xsl:variable>
-            CreateFieldView(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>, <xsl:value-of select="$Size"/>, <xsl:value-of select="$Height"/>);
-                        </xsl:when>
-                        <xsl:otherwise>
-            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
-                        </xsl:otherwise>
-                    </xsl:choose>
-                </xsl:when>
-                <xsl:when test="Type = 'composite_pointer' or Type = 'boolean'">
-            CreateField(vBox, null, <xsl:value-of select="Name"/>);
-                </xsl:when>
-                <xsl:when test="Type = 'pointer'">
-            CreateField(vBox, null, <xsl:value-of select="Name"/>);
-                </xsl:when>
-                <xsl:when test="Type = 'enum'">
-            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
-                </xsl:when>
-            </xsl:choose>
-        </xsl:for-each>
-    }
-
-    void CreateEnd(Box vBox)
-    {
-        <xsl:for-each select="$TabularPartsTL">
-            // Таблична частина "<xsl:value-of select="Name"/>"
-            CreateTablePart(vBox, "<xsl:value-of select="Caption"/>", <xsl:value-of select="Name"/>);
-        </xsl:for-each>
-    }
-
-    #endregion
+    <xsl:call-template name="DirectoryElement_Interface">
+        <xsl:with-param name="FieldsTL" select="$FieldsTL"/>
+        <xsl:with-param name="TabularPartsTL" select="$TabularPartsTL"/>
+    </xsl:call-template>
+    </xsl:if>
 
     #region Присвоєння / зчитування значень
 
@@ -878,8 +929,14 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
         <xsl:variable name="DirectoryLatinName" select="Directory/LatinName"/>
         <xsl:variable name="TabularList" select="Directory/TabularList"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Directory/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
         <!-- Додатова інформація для ієрархічного довідника -->
         <xsl:variable name="DirectoryType" select="Directory/Type"/>
+        <xsl:variable name="DirectoryTypePrefix"><xsl:if test="$DirectoryType = 'Hierarchical'">Tree</xsl:if></xsl:variable>
         <xsl:variable name="ParentField" select="Directory/ParentField"/> <!-- Поле Родич (тільки для ієрархічного) -->
 
         <!-- Додатова інформація про підпорядкування довідника -->
@@ -888,9 +945,10 @@ partial class <xsl:value-of select="$DirectoryName"/>_Елемент : Directory
 /*      
         <xsl:value-of select="$DirectoryName"/>.cs
         Список
-*/
 
-using Gtk;
+        <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
 using InterfaceGtk4;
 using AccountingSoftware;
 using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
@@ -900,8 +958,32 @@ using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select=
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;DirectoryFormJournalFull<xsl:if test="$DirectoryType = 'Hierarchical'">Tree</xsl:if>&gt;("<xsl:value-of select="$DirectoryLatinName"/>_List")]
-partial class <xsl:value-of select="$DirectoryName"/>_Список : DirectoryFormJournalFull<xsl:if test="$DirectoryType = 'Hierarchical'">Tree</xsl:if>
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_Список&gt;("<xsl:value-of select="$DirectoryLatinName"/>_List")]
+public partial class <xsl:value-of select="$DirectoryName"/>_Список : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_Список
+{
+    partial void Initialize() { }
+
+    public static <xsl:value-of select="$DirectoryName"/>_Список New()
+    {
+        <xsl:value-of select="$DirectoryName"/>_Список list = NewWithProperties([]);
+        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return list;
+    }
+}
+        </xsl:if>
+*/
+
+using InterfaceGtk4;
+using AccountingSoftware;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
+
+using ТабличнийСписок = <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники.ТабличніСписки.<xsl:value-of select="$DirectoryName"/>_<xsl:value-of select="$TabularList"/>;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DirectoryName"/>_Функції;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;DirectoryFormJournalFull<xsl:value-of select="$DirectoryTypePrefix"/>&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryLatinName"/>_List")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_Список : DirectoryFormJournalFull<xsl:value-of select="$DirectoryTypePrefix"/>
 {
     <xsl:if test="normalize-space($DirectoryOwner) != ''">
     <xsl:variable name="namePointer" select="substring-after($DirectoryOwner, '.')" />
@@ -928,15 +1010,14 @@ partial class <xsl:value-of select="$DirectoryName"/>_Список : DirectoryFo
         }
         </xsl:if>
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DirectoryName"/>_Список New()
     {
         <xsl:value-of select="$DirectoryName"/>_Список list = NewWithProperties([]);
         list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return list;
     }
-
+    </xsl:if>
     public override async Task LoadRecords()
     {
         await ТабличнийСписок.LoadRecords(this);
@@ -996,8 +1077,14 @@ partial class <xsl:value-of select="$DirectoryName"/>_Список : DirectoryFo
         <xsl:variable name="DirectoryLatinName" select="Directory/LatinName"/>
         <xsl:variable name="TabularList" select="Directory/TabularList"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Directory/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
         <!-- Додатова інформація для ієрархічного довідника -->
         <xsl:variable name="DirectoryType" select="Directory/Type"/>
+        <xsl:variable name="DirectoryTypePrefix"><xsl:if test="$DirectoryType = 'Hierarchical'">Tree</xsl:if></xsl:variable>
         <xsl:variable name="ParentField" select="Directory/ParentField"/> <!-- Поле Родич (тільки для ієрархічного) -->
 
         <!-- Додатова інформація про підпорядкування довідника -->
@@ -1006,9 +1093,10 @@ partial class <xsl:value-of select="$DirectoryName"/>_Список : DirectoryFo
 /*     
         <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір.cs
         ШвидкийВибір
-*/
 
-using Gtk;
+        <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
 using InterfaceGtk4;
 using AccountingSoftware;
 using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
@@ -1018,8 +1106,32 @@ using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select=
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;DirectoryFormJournalSmall<xsl:if test="$DirectoryType = 'Hierarchical'">Tree</xsl:if>&gt;("<xsl:value-of select="$DirectoryLatinName"/>_SmallSelect")]
-partial class <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір : DirectoryFormJournalSmall<xsl:if test="$DirectoryType = 'Hierarchical'">Tree</xsl:if>
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_ШвидкийВибір&gt;("<xsl:value-of select="$DirectoryLatinName"/>_SmallSelect")]
+public partial class <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_ШвидкийВибір
+{
+    partial void Initialize() { }
+
+    public static <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір New()
+    {
+        <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір list = NewWithProperties([]);
+        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return list;
+    }
+}
+        </xsl:if>
+*/
+
+using InterfaceGtk4;
+using AccountingSoftware;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
+
+using ТабличнийСписок = <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники.ТабличніСписки.<xsl:value-of select="$DirectoryName"/>_<xsl:value-of select="$TabularList"/>;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DirectoryName"/>_Функції;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;DirectoryFormJournalSmall<xsl:value-of select="$DirectoryTypePrefix"/>&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryLatinName"/>_SmallSelect")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DirectoryName"/>_ШвидкийВибір : DirectoryFormJournalSmall<xsl:value-of select="$DirectoryTypePrefix"/>
 {
     <xsl:if test="normalize-space($DirectoryOwner) != ''">
     <xsl:variable name="namePointer" select="substring-after($DirectoryOwner, '.')" />
@@ -1047,7 +1159,7 @@ partial class <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір :
         }
         </xsl:if>
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір New()
     {
         <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір list = NewWithProperties([]);
@@ -1055,7 +1167,7 @@ partial class <xsl:value-of select="$DirectoryName"/>_ШвидкийВибір :
 
         return list;
     }
-
+    </xsl:if>
     public override async Task LoadRecords()
     {
         await ТабличнийСписок.LoadRecords(this);

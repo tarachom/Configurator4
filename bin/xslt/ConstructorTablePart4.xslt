@@ -168,7 +168,7 @@ using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Перелічення;
 namespace <xsl:value-of select="$NameSpace"/>;
 
 [GObject.Subclass&lt;<xsl:value-of select="$OwnerType"/>FormTablePart&gt;("<xsl:value-of select="$OwnerBlockLatinName"/><xsl:value-of select="$OwnerLatinName"/>_TablePart_<xsl:value-of select="$TablePartLatinName"/>")]
-partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> : <xsl:value-of select="$OwnerType"/>FormTablePart
+public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> : <xsl:value-of select="$OwnerType"/>FormTablePart
 {
     #region Модель даних
     

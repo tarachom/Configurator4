@@ -579,7 +579,7 @@ partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFo
                 <xsl:text>NumericControl </xsl:text><xsl:value-of select="Name"/> = NumericControl.New();
             </xsl:when>
             <xsl:when test="Type = 'boolean'">
-                <xsl:text>CheckButton </xsl:text><xsl:value-of select="Name"/> = CheckButton.NewWithLabel("<xsl:value-of select="Name"/>");
+                <xsl:text>CheckButton </xsl:text><xsl:value-of select="Name"/> = CheckButton.NewWithLabel("<xsl:value-of select="Caption"/>");
             </xsl:when>
             <xsl:when test="Type = 'date' or Type = 'datetime'">
                 <xsl:text>DateTimeControl </xsl:text><xsl:value-of select="Name"/> = DateTimeControl.New();
@@ -944,12 +944,43 @@ partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFo
         <xsl:variable name="TabularParts" select="Document/TabularParts/TablePart"/>
         <xsl:variable name="TabularList" select="Document/TabularList"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Document/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
         <!-- Додатова інформація -->
         <xsl:variable name="DocumentExportXML" select="Document/ExportXML"/>
 
 /*     
         <xsl:value-of select="$DocumentName"/>.cs
         Список
+
+        <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
+using InterfaceGtk4;
+using AccountingSoftware;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
+
+using ТабличнийСписок = <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи.ТабличніСписки.<xsl:value-of select="$DocumentName"/>_<xsl:value-of select="$TabularList"/>;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DocumentName"/>_Функції;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_Список&gt;("<xsl:value-of select="$DocumentLatinName"/>_List")]
+public partial class <xsl:value-of select="$DocumentName"/>_Список : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_Список
+{
+    partial void Initialize() { }
+
+    public static <xsl:value-of select="$DocumentName"/>_Список New()
+    {
+        <xsl:value-of select="$DocumentName"/>_Список list = NewWithProperties([]);
+        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return list;
+    }
+}
+        </xsl:if>
 */
 
 using InterfaceGtk4;
@@ -961,8 +992,8 @@ using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select=
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;DocumentFormJournalFull&gt;("<xsl:value-of select="$DocumentLatinName"/>_List")]
-public partial class <xsl:value-of select="$DocumentName"/>_Список : DocumentFormJournalFull
+[GObject.Subclass&lt;DocumentFormJournalFull&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentLatinName"/>_List")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_Список : DocumentFormJournalFull
 {
     partial void Initialize()
     {
@@ -970,15 +1001,14 @@ public partial class <xsl:value-of select="$DocumentName"/>_Список : Docum
         ТабличнийСписок.AddColumn(this);
         SetPagesSettings(50, Pages.StartingPosition.End);
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DocumentName"/>_Список New()
     {
         <xsl:value-of select="$DocumentName"/>_Список list = NewWithProperties([]);
         list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return list;
     }
-
+    </xsl:if>
     #region Override
 
     public override async Task LoadRecords()
@@ -1060,9 +1090,40 @@ public partial class <xsl:value-of select="$DocumentName"/>_Список : Docum
         <xsl:variable name="TabularParts" select="Document/TabularParts/TablePart"/>
         <xsl:variable name="TabularList" select="Document/TabularList"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Document/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
 /*     
         <xsl:value-of select="$DocumentName"/>.cs
         Список
+
+        <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
+using InterfaceGtk4;
+using AccountingSoftware;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
+
+using ТабличнийСписок = <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи.ТабличніСписки.<xsl:value-of select="$DocumentName"/>_<xsl:value-of select="$TabularList"/>;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DocumentName"/>_Функції;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_ШвидкийВибір&gt;("<xsl:value-of select="$DocumentLatinName"/>_SmallSelect")]
+public partial class <xsl:value-of select="$DocumentName"/>_ШвидкийВибір : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_ШвидкийВибір
+{
+    partial void Initialize() { }
+
+    public static <xsl:value-of select="$DocumentName"/>_ШвидкийВибір New()
+    {
+        <xsl:value-of select="$DocumentName"/>_ШвидкийВибір list = NewWithProperties([]);
+        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return list;
+    }
+}
+        </xsl:if>
 */
 
 using InterfaceGtk4;
@@ -1074,8 +1135,8 @@ using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select=
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;DocumentFormJournalSmall&gt;("<xsl:value-of select="$DocumentLatinName"/>_SmallSelect")]
-public partial class <xsl:value-of select="$DocumentName"/>_ШвидкийВибір : DocumentFormJournalSmall
+[GObject.Subclass&lt;DocumentFormJournalSmall&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentLatinName"/>_SmallSelect")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_ШвидкийВибір : DocumentFormJournalSmall
 {
     partial void Initialize()
     {
@@ -1084,15 +1145,14 @@ public partial class <xsl:value-of select="$DocumentName"/>_ШвидкийВиб
         ТабличнийСписок.AddColumn(this);
         SetPagesSettings(50);
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DocumentName"/>_ШвидкийВибір New()
     {
         <xsl:value-of select="$DocumentName"/>_ШвидкийВибір list = NewWithProperties([]);
         list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return list;
     }
-
+    </xsl:if>
     #region Override
 
     public override async Task LoadRecords()
