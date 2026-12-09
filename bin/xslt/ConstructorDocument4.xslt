@@ -523,15 +523,137 @@ public partial class <xsl:value-of select="$DocumentName"/>_ElementFields
 //
 -->
 
+    <xsl:template name="DocumentElement_Interface">
+        <xsl:param name="FieldsTL" />
+        <xsl:param name="TabularPartsTL" />
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
+    }
+
+    void CreateTopStart(Box vBox) { }
+
+    void CreateTopEnd(Box vBox) { }
+
+    void CreateBottomStart(Box vBox)
+    {
+        <!-- Крім полів які зразу добавляються в шапку НомерДок, ДатаДок, Коментар -->
+        <!-- та скритого поля Назва яке формується перед збереженням -->
+        <xsl:for-each select="$FieldsTL[Name != 'Назва' and Name != 'НомерДок' and Name != 'ДатаДок' and Name != 'Коментар']">
+            // <xsl:value-of select="Name"/>
+            <xsl:choose>
+                <xsl:when test="Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'date' or Type = 'datetime' or Type = 'time'">
+                    <xsl:choose>
+                        <xsl:when test="Type = 'string' and Multiline = '1'">
+                        <xsl:variable name="Size">
+                            <xsl:choose>
+                                <xsl:when test="Size != '0'"><xsl:value-of select="Size"/></xsl:when>
+                                <xsl:otherwise>500</xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:variable>
+                        <xsl:variable name="Height">
+                            <xsl:choose>
+                                <xsl:when test="Height != '0'"><xsl:value-of select="Height"/></xsl:when>
+                                <xsl:otherwise>200</xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:variable>
+            CreateFieldView(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>, <xsl:value-of select="$Size"/>, <xsl:value-of select="$Height"/>);
+                        </xsl:when>
+                        <xsl:otherwise>
+            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
+                        </xsl:otherwise>
+                    </xsl:choose>
+                </xsl:when>
+                <xsl:when test="Type = 'composite_pointer' or Type = 'boolean'">
+            CreateField(vBox, null, <xsl:value-of select="Name"/>);
+                </xsl:when>
+                <xsl:when test="Type = 'pointer'">
+            CreateField(vBox, null, <xsl:value-of select="Name"/>);
+                </xsl:when>
+                <xsl:when test="Type = 'enum'">
+            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
+                </xsl:when>
+            </xsl:choose>
+        </xsl:for-each>
+    }
+
+    void CreateBottomEnd(Box vBox){ }
+
+    #endregion
+    </xsl:template>
+
     <!-- Елемент -->
     <xsl:template name="DocumentElement">
         <xsl:variable name="DocumentName" select="Document/Name"/>
         <xsl:variable name="DocumentLatinName" select="Document/LatinName"/>
         <xsl:variable name="FieldsTL" select="Document/ElementFields/Field"/>
         <xsl:variable name="TabularPartsTL" select="Document/ElementTableParts/TablePart"/>
+
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="Document/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
 /*
         <xsl:value-of select="$DocumentName"/>_Елемент.cs
         Елемент
+
+                <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
+using Gtk;
+using InterfaceGtk4;
+using AccountingSoftware;
+
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Константи;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Перелічення;
+using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select="$DocumentName"/>_Функції;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_Елемент&gt;("<xsl:value-of select="$DocumentLatinName"/>_Element")]
+public partial class <xsl:value-of select="$DocumentName"/>_Елемент : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_Елемент
+{
+    partial void Initialize() 
+    {
+        <xsl:if test="$FieldsTL[Name = 'Коментар']">
+        CreateField(Interface.CommentBox, "<xsl:value-of select="$FieldsTL[Name = 'Коментар']/Caption"/>:", Коментар);
+        </xsl:if>
+
+        <xsl:if test="count($TabularPartsTL) != 0">
+            <xsl:for-each select="$TabularPartsTL">
+            // Таблична частина "<xsl:value-of select="Name"/>"
+            <xsl:value-of select="Name"/>.ЕлементВласник = Елемент;
+            <xsl:value-of select="Name"/>.HeightRequest = 300;
+            Interface.Notebook.InsertPage(<xsl:value-of select="Name"/>, Label.New("<xsl:value-of select="Caption"/>"), <xsl:value-of select="position() - 1"/>);
+            </xsl:for-each>
+            Interface.Notebook.SetCurrentPage(0);
+        </xsl:if>
+    }
+
+    public static <xsl:value-of select="$DocumentName"/>_Елемент New()
+    {
+        <xsl:value-of select="$DocumentName"/>_Елемент element = NewWithProperties([]);
+        element.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return element;
+    }
+    <xsl:call-template name="DocumentElement_Interface">
+        <xsl:with-param name="FieldsTL" select="$FieldsTL"/>
+        <xsl:with-param name="TabularPartsTL" select="$TabularPartsTL"/>
+    </xsl:call-template>
+}
+        </xsl:if>
 */
 
 using Gtk;
@@ -547,8 +669,8 @@ using Функції = <xsl:value-of select="$NameSpace"/>.<xsl:value-of select=
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;DocumentFormElement&gt;("<xsl:value-of select="$DocumentLatinName"/>_Element")]
-partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFormElement
+[GObject.Subclass&lt;DocumentFormElement&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentLatinName"/>_Element")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$DocumentName"/>_Елемент : DocumentFormElement
 {
     public <xsl:value-of select="$DocumentName"/>_Object Елемент { get; init; } = new();
 
@@ -561,6 +683,7 @@ partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFo
                 <xsl:otherwise>300</xsl:otherwise>
             </xsl:choose>
         </xsl:variable>
+        <xsl:text>protected </xsl:text>
         <xsl:choose>
             <xsl:when test="Type = 'string'">
                 <xsl:choose>
@@ -637,7 +760,7 @@ partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFo
             </xsl:choose>
         </xsl:variable>
         // Таблична частина "<xsl:value-of select="Name"/>" 
-        <xsl:value-of select="$DocumentName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/><xsl:text> </xsl:text><xsl:value-of select="Name"/> = <xsl:value-of select="$DocumentName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/>.New();
+        <xsl:text>protected </xsl:text><xsl:value-of select="$DocumentName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/><xsl:text> </xsl:text><xsl:value-of select="Name"/> = <xsl:value-of select="$DocumentName"/>_ТабличнаЧастина_<xsl:value-of select="Name"/>.New();
     </xsl:for-each>
     #endregion
 
@@ -646,18 +769,20 @@ partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFo
         Element = Елемент;
 
         CreateDocName(<xsl:value-of select="$DocumentName"/>_Const.FULLNAME, НомерДок, ДатаДок);
-        <xsl:if test="$FieldsTL[Name = 'Коментар']">
-        CreateField(Interface.CommentBox, "<xsl:value-of select="$FieldsTL[Name = 'Коментар']/Caption"/>:", Коментар);
-        </xsl:if>
+        <xsl:if test="$IsAbstract = 'False'">
+            <xsl:if test="$FieldsTL[Name = 'Коментар']">
+            CreateField(Interface.CommentBox, "<xsl:value-of select="$FieldsTL[Name = 'Коментар']/Caption"/>:", Коментар);
+            </xsl:if>
 
-        <xsl:if test="count($TabularPartsTL) != 0">
-            <xsl:for-each select="$TabularPartsTL">
-            // Таблична частина "<xsl:value-of select="Name"/>"
-            <xsl:value-of select="Name"/>.ЕлементВласник = Елемент;
-            <xsl:value-of select="Name"/>.HeightRequest = 300;
-            Interface.Notebook.InsertPage(<xsl:value-of select="Name"/>, Label.New("<xsl:value-of select="Caption"/>"), <xsl:value-of select="position() - 1"/>);
-            </xsl:for-each>
-            Interface.Notebook.SetCurrentPage(0);
+            <xsl:if test="count($TabularPartsTL) != 0">
+                <xsl:for-each select="$TabularPartsTL">
+                // Таблична частина "<xsl:value-of select="Name"/>"
+                <xsl:value-of select="Name"/>.ЕлементВласник = Елемент;
+                <xsl:value-of select="Name"/>.HeightRequest = 300;
+                Interface.Notebook.InsertPage(<xsl:value-of select="Name"/>, Label.New("<xsl:value-of select="Caption"/>"), <xsl:value-of select="position() - 1"/>);
+                </xsl:for-each>
+                Interface.Notebook.SetCurrentPage(0);
+            </xsl:if>
         </xsl:if>
 
         <!-- Крім поля Назва -->
@@ -708,87 +833,18 @@ partial class <xsl:value-of select="$DocumentName"/>_Елемент : DocumentFo
             </xsl:choose>
         </xsl:for-each>
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$DocumentName"/>_Елемент New()
     {
         <xsl:value-of select="$DocumentName"/>_Елемент element = NewWithProperties([]);
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return element;
     }
-
-    #region Interface
-
-    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
-
-    protected override void BuildInterface()
-    {
-        Append(Interface.MainBox);
-
-        CreateTopStart(Interface.TopStartBox);
-        CreateTopEnd(Interface.TopEndBox);
-        CreateBottomStart(Interface.BottomStartBox);
-        CreateBottomEnd(Interface.BottomEndBox);
-    }
-
-    void CreateTopStart(Box vBox)
-    {
-        
-    }
-
-    void CreateTopEnd(Box vBox)
-    {
-        
-    }
-
-    void CreateBottomStart(Box vBox)
-    {
-        <!-- Крім полів які зразу добавляються в шапку НомерДок, ДатаДок, Коментар -->
-        <!-- та скритого поля Назва яке формується перед збереженням -->
-        <xsl:for-each select="$FieldsTL[Name != 'Назва' and Name != 'НомерДок' and Name != 'ДатаДок' and Name != 'Коментар']">
-            // <xsl:value-of select="Name"/>
-            <xsl:choose>
-                <xsl:when test="Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'date' or Type = 'datetime' or Type = 'time'">
-                    <xsl:choose>
-                        <xsl:when test="Type = 'string' and Multiline = '1'">
-                        <xsl:variable name="Size">
-                            <xsl:choose>
-                                <xsl:when test="Size != '0'"><xsl:value-of select="Size"/></xsl:when>
-                                <xsl:otherwise>500</xsl:otherwise>
-                            </xsl:choose>
-                        </xsl:variable>
-                        <xsl:variable name="Height">
-                            <xsl:choose>
-                                <xsl:when test="Height != '0'"><xsl:value-of select="Height"/></xsl:when>
-                                <xsl:otherwise>200</xsl:otherwise>
-                            </xsl:choose>
-                        </xsl:variable>
-            CreateFieldView(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>, <xsl:value-of select="$Size"/>, <xsl:value-of select="$Height"/>);
-                        </xsl:when>
-                        <xsl:otherwise>
-            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
-                        </xsl:otherwise>
-                    </xsl:choose>
-                </xsl:when>
-                <xsl:when test="Type = 'composite_pointer' or Type = 'boolean'">
-            CreateField(vBox, null, <xsl:value-of select="Name"/>);
-                </xsl:when>
-                <xsl:when test="Type = 'pointer'">
-            CreateField(vBox, null, <xsl:value-of select="Name"/>);
-                </xsl:when>
-                <xsl:when test="Type = 'enum'">
-            CreateField(vBox, "<xsl:value-of select="Caption"/>:", <xsl:value-of select="Name"/>);
-                </xsl:when>
-            </xsl:choose>
-        </xsl:for-each>
-    }
-
-    void CreateBottomEnd(Box vBox)
-    {
-        
-    }
-
-    #endregion
+    <xsl:call-template name="DocumentElement_Interface">
+        <xsl:with-param name="FieldsTL" select="$FieldsTL"/>
+        <xsl:with-param name="TabularPartsTL" select="$TabularPartsTL"/>
+    </xsl:call-template>
+    </xsl:if>
 
     #region Присвоєння / зчитування значень
 

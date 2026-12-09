@@ -7,7 +7,7 @@
   <Author>Тарахомин Юрій Іванович, accounting.org.ua</Author>
   <Desc>Конфігурація "Зберігання та Торгівля"
 https://accounting.org.ua/storage_and_trade.html</Desc>
-  <DateTimeSave>08.12.2026 17:46:17</DateTimeSave>
+  <DateTimeSave>09.12.2026 14:23:21</DateTimeSave>
   <DictTSearch>simple</DictTSearch>
   <GtkVersion>Gtk4</GtkVersion>
   <ConstantsBlocks>
@@ -9215,7 +9215,7 @@ FROM
         <BeforeDelete Action="0">BeforeDelete</BeforeDelete>
       </TriggerFunctions>
       <Forms>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>Функції</Name>
           <LatinName>Funktsii</LatinName>
           <Desc>Функції</Desc>
@@ -9225,7 +9225,7 @@ FROM
           <GeneratedCode Zip="1">H4sIAAAAAAAACtVWW08bRxR+t+T/MPBkImt56RshlmMusepghEnyUFVoWB87W9Yz7sy4LkqQgEjNS6VKiFKpEq0qte8OBdWF4vyFM/+omt31XmxvoWBUdZ9mZ+Z8Z77vXGaymflH2QwJPvwNe3ofe3ipD/FC72NfH+hD7OMl9vEUB/gXXuA1XuIV9vShfmd2bOGv+p2Z1N/oE/2DZcsYXmIpm3k0n81kMx3psCYpMwWiQW1YVTufLAxni7bNO0w5rFnjDdWlAsKlVWAgqIJ6idfBwmMc4Jk+wXO89g+4YLAZbYFsUxtITXFBm1Bk9U1B6wYmm5GKKscmtkulnAbZbOaNT7bd2XYdmwT4FUeqx69eg4AnBI+8M37AgbHPSSUMFwlU2K834Ws15wMEOOYToDqCRf+fRUPzJf/m5/EUe/gHnmEvucKgS7wz5O5EtMSZVFYEnicl3mpT4UjOrEr50+V8nAR5Q1Y6zN7kKw64dbJIZivVV8sbs2QvnzxVKosfcYDnaQxirqsbeXIfQp6fhyYTqoY/myzF6/TgTJHaBK8PRvTzBX+8Z8pqvAKo3GU22aRyh1TbwNZpE5ZdaAFTuW3OXVKWa9DNkxfM+bID5aUC6QQjskhYx3XzMVdFWzmcPQ73PikQfUBd9ym1d7YqnNY3wOaiLm82TVhWWQ1csNU6d0wnGloniadI3tsKrAoEj7z5A78LBSjjRX23ZvM9XuGFv6QPSZs2gSxOA8pag25uLgihFz3aBKs0WdSJYqfajsuaKrnXkocoToPkvKwItBvRz3y0Sx3lu7uBznhRDl2MhGsmiFeAmljEY7zS33mKnuEAf8eBET+xJdXlXjQEV4LnOkpx3yl5+5bMpHPaAFoPbeZuUuU5SGlAyqzBc+uCNwVtWU+pdOwVLlp5MouneEHwDM+xh1c40Af6W4If9T4O9Hvs60OTK9ifmR2V0b+NYpNhxZtvzFPBWuMKtjnfMZ3FKgmgCkz554I0aZuKzHuM465iOtRAvaRuB8KI3r7HmIs39w9NpcRZw2l2BDWHWHIE2IoLB6T1zAFh2qJjU7fEmQKmNnfbUCDUdXnXPDm8OT99Hc5CxMgZbwNb4W59Uiv5v/ehX/Cj2YgDvLxfF4oBTe5BxRS9yWJaKEYRqvE4REEZ3TaM/m6gYFlBiyyGKTP1/paM579sRVbkLbUB3ako7/HcWHlRqawVny9Pu5ZroJbABRPaCt0GN6znMDZTyuqhpniEl+blpE+8N1NQPdCNmm+Mm3m9FIhrDmZS0mM6DmCtjpKIY5jgewjWMyo9eebSkcbkmPFNfbvbqhp7PZESb+8+mKjV7S/AVgR/wg/62FgGWo7yD/iG22593d3rVP5d3sc/o9hFJ/B0USJSNZnPGBpbNfpVlNGTC9y/NuNGQ8WTV+lwaF4J/+0V73Wf8cPtZTPB6G8rSh0KKxAAAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>Список</Name>
           <LatinName>Spysok</LatinName>
           <Desc>Список</Desc>
@@ -9236,7 +9236,7 @@ FROM
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>Записи</TabularList>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>Швидкий вибір</Name>
           <LatinName>Shvydkyi vybir</LatinName>
           <Desc>Швидкий вибір</Desc>
@@ -9258,7 +9258,7 @@ FROM
           <GeneratedCode Zip="1">H4sIAAAAAAAACq1UzW7bRhC+C9A7TIUeqDRgAjSHwgptyIqjCE1toWqaQxAYa3JMbUXvMsuhHNUQ4LhvEBS59VigRzdIANVt8gzLNyqWv6Kkom3sPXCXO7Pz881802zcuQVmNRvpBgD6V32ZnOtLfZVc6PfJuV4kr5ILvdBXeqF/0R/1X/q9/qCv9J/6MrlIfjIah0PJBaHqSUFKBrYbVfbqombj1p1mo9mIIy586NOkU5wHRuuYudinyb3ytuu6MhbEhT+Sx3TKFJaiPgpUjNDrSQ9t/bP+qN8mb/Q7/SELtmP8CHaCUchchBFJxXzsCu87xTxjptl41j84+gFdskfxkRuwKLpfj3bban09ZopNCNUsotlkti9PUEwCRrGarWTdaj9vNsL4KOAuhEwRZwGkRm8CUthaA/Iswzj3GBEj7t6Iq308tdrgbJvDU07joZIhKuIYWc+et1PgjGOcoiDYM99HTHgBqvvX8b69U2Y4ZsJHr3RUgDmV3IOB4OaH/4hWOxPnOJj1lHsmXIxQGDikAAe+vHu3U2n0WJjff946+6Rwe1JEZD988vjxfvebvflWa8l6PQH4wgEWzYQL1uFtCDNZCuxKiJ/lMnsQ7Z2ENLPasAPslHEqXtl9pOVHVhu2oFW4nhdIXQf/whU4IEwDdGrtdS3L+b5WLh/JoJE7XsIxQqp+lh6kAZVhTlkQGx4vS+sV2LEHYionaIk4CKoSLL2ZryBYT3pzYpdlYvp1ev0qGzlwZjLqmOg7MM9w/FcbJdBltytJ6BJ6IKeoFPcwb6K0/Q9CFCMM0CVrNyaSAo7S7XZGxK7yI2DKj9a5MZShMQhhvjvFjZ3yfQmTXMMeIQ2ZQkFW5mOTTsq4b/FFjBGBA1/VyFYoPULuj6nSulfT2sVjqbAXcHdisnsYC7esWzVtPrm99W/6rV7od6nSH/q1XujfkzfJOYTMR3Bu1ug6lsxHOwc6AxOcApdVtQdcoUtSzfLWGBCepGXKRsATwV/EOHiw+qzHgmCXuZPDg7wziu504CU42/9IpGGN7y+Xozare0yoMoNrJSnZs3ReiapODbtyVhdsNlA1YG/MA88yFjd26FhmcFeifGyaEEZI35sRUYZcsnwDxzJ2iV6ATP1/am2anP8VxFQn9btRZd5s5EPqb6cefaCtCQAA</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="1">
+        <Form Modified="0">
           <Name>Елемент</Name>
           <LatinName>Element</LatinName>
           <Desc>Елемент</Desc>
@@ -24071,24 +24071,24 @@ FROM
             </TablePart>
           </ElementTableParts>
         </Form>
-        <Form Modified="0">
+        <Form Modified="1">
           <Name>Функції</Name>
           <LatinName>Funktsii</LatinName>
           <Desc>Функції</Desc>
           <Type>Function</Type>
           <Lang>CSharp</Lang>
           <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACs1XzW4bNxC+C9A70DrJgbC69OY4hiP/1KhiG5aSHIrCoFZjeevVUl1SVYMkgH+AOoegAQLXBQq4QYI+gOw6qCrV8isM36ggd7VLea3UieS0PO0PZzjfx/lmyHQqncrfSadIOPAN9uWe3JcHeIk9fI8XeCFf4Tvs4xm25a48xjN8h+1gHvbkAf6xib/LA7zArvxRHstfLJsb/oZ+pVN38ulUOtXkjlcjK54Af4vasCx2vpgZfJ23bdb0hOPVSmxLtKgP0a9l8MCnAqoFVgULj7CPXXmAf6sw5T52ZpRvj9aBN6gNpCSYT2sw71XLPq0qN+kUF1Q4NrFdyvkkwKZTTwOwjWbFdWwS+i86XNx9vA0+3CP4Wh7jOZ5iX+5iJ8uFr7BwoL69XYYfxHTgIPSjhg+i6Xvx+9fxoxrDb/k8nmAb/1QhD//xoEV0DNlPAlpgHhdW7DxHCqzeoL7DmWcVV75azJkgyFOy1PTsMltywK2SWZIprj1e3MiQ57nhqEai+BX70Va25e4oLEYQaxs5Mg60KyvePsCe/EkeqsjkMb7FXhAjHmFPvtLxvZAHKqM/C/QbxnJrpHwzEzw/V7JMKojyJ55NypTvkLUGeOu0Bosu1MET2QpjLlnhq9DKkYee810TVhbmSDN8IrPEa7puzlhq3hYO8+5Gc+/NEblHXfc+tXc2i4xWN8BmfpUPTEdaDhmueSVwwRbrzFGFLDROqvnTqszPemqYnaRBa0BmJ+HKWoVWdjrkXtNOa2AVrmfjWpZG2iYJGUmWrsUDL84WyertDLkbDNqijgjW+BcM4HLQbuIkCHaDPHtGpkb72QBajWymjeWN7VPjAXCuzBd9n/nZdZ/VfFq37lPu2PONRo4MfVlifj1HMniC7wme4Tm2lbrknnxJ8FLuYl8eYkdXnH3sTGVMHHHxNz5GAlEjsdKctcoEVBjbUUK0Cj5QAUot2XBzGiqDcxq+uZRBSgnEI+o2IaL05pJUfS77AQ3+d/p5i5fYkXvqiDCeegxH12tngdlNVZdCHCsC6mQ2omLiavmIDBijQSw9LBZX5x8sTjpxSiAWwAWVFUVaATdKnoiwCSXAgFZ8jV11gtGTLrCDXZVo0Iplb2BTnWWOuCowMhsiTTqwlq+CMH2oMqQ9WF9SrumZHu0pQcdUYBrY3ZRVo7ORAms8uTVS1yrfAhcEf8NTeYRduR9yeRV/iDeaduNCO1ZUJ3pWB/+K9y6OQPMi/JjV4XyOja0S/T7O6MFInmYSdnGU2Nks04oL69QXgbst6nKYniH5PNHhn2IPO/IQL7BN5CG2FWbs6NeM6Sfz8VG8US0Gz7CP59gdM5Irvj4YTdC3zFAGWTjcy8ye/T9quLr5JCO9QUVrgFctb8OgDSTFl9N1hXA1cYHZE9Xi3LAYg3RQN4ZximasVF3qQmBqQVskNKT0bsYQtvH4HDM89QoL1+y9mjWV0G+CZoz/4ZHeW3V76WPXLC8Rw0OX9viWo28/5/oaqDmSLy39WdfpIGGum6aoNAMYbLnJy8hUN2RrlCcXqJ/AaHSA0N0/YNIH+rARAAA=</GeneratedCode>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACsVXXW8aRxR9R+I/jHnCEVpe+uY4loM/ikpsy5DmoaqsYbnGWy87dGcojZxI/pDqPkSNFLmuVMmNEvUHYNdRKdT4L9z5R9XMLuzghdQJONmn/Zg5c+6Ze+7dSSaSiey9ZIKEF77GnjyQh/IIr7GL7/AKr+RLfIs9vMCW3JeneIFvsRWMw648wr+28E95hFfYkT/JU/mbZXMDb+hTMnEvm0wkEw3ueFWS9wT429SGVbH7xVz/7aJts4YnHK9aZNuiSX0YfFoFD3wqoJJjFbDwBHvYkUf4r6IpD7E9p7A9WgNepzaQomA+rcKiVyn5tKJgkgkuqHBsYruU82kEm0zsBcHWG2XXsUmIX3C4uP9kB3x4QPCVPMVLPMee3Md2mgtfxcKB+vZOCX4UswFAiKMuH0TD96Lnb6JbdQ0/ZbN4hi38W1Ee/uJBk2gO6Y8KNMc8LqwIPENyrFanvsOZZxXyXy1nzCDIHllpeHaJrTjgVsg8SRXWnyxvpsjzzDCrsVH8jr3BVrbk/rhYDBLrmxkySWg3Vrz7ALvyF3msmMlTfIPdgCOeYFe+1Px+lkcqoz9J6LfkcmeifDsX3D9Xtow7iPKnnk1KlO+S9Tp4G7QKyy7UwBPpMmMuyfM1aGbIY8/5vgH5pQXSCO/IPPEarpsxllq0hcO8+4OxDxaIPKCu+5Dau1sFRiubYDO/wvtTx84cmrjuFcEFW2wwRxWycHLczR9XZX7VQ8PsJHVaBTI/DShrDZrp2VB7LTutgpUbrcZIlcbOjQsyVixdi/sozjZJ6+0MtetftEkdEazxPzGAy0HDREkQ7AZ59ozMjMfZBFoZzJk1lt8bxeQRcK5A8t42S2/4rOrTmvWQcsdeYX4tQ1J4hu8IXuAltpSh5IF8QfBa7mNPHmNbF5lDbM+kTOpRvTdeDjyhrthKC9YaE1BmbFd5z8r5QAUog6TD/airpM3oiM2lDB2KIL6mbgMGKt7ehaq1pd9ju89nmTd4jW15oP4KJjOMATTaLkvMbqhSFMaRF1Aj8wMppm6QD8iACXrCyuNCYW3x0fK0E6cIYglcUFlRoGVwB8kzEGxKCdCXFV9hR/206EFX2MaOSjRoRk43YlPNZIG4ihiZDyONA1irN4MwMVTl0QjWl5RreWbHI8XkmAmmBvNuq6rRzEiO1Z/emajr5e/AFgT/wHN5gh15GGp5M/4w3sGwW9fWiVid6VFt/Cfau4iB1kX4karD+RxNtor0hyij+1f8ByY2L2KJ7a0SLbuwQX0RwG1Tl8PsHMlmiaZ/jl1sy2O8whaRx9hSMWNbP6ZMnNSHs3itWgxeYA8vsTMhkxtY72UT9C2TSj8Lh3uZ2aY/b4/V/SZO7hZFrA5epbQD/cof91tGlxLC1cAlZk/VfgvD/gukUueCSepkZE5d3cLAggVjtlEWNzmEnTv6dRkeekOFEdutRs3ELBuTGaNveKL3Vp1RetgxK8pA4aGjeXSW0WecS33Y0xrJF5Z+rUtzkDCjhikpTQL9LTd1GZvdhlONiuQC9WMxGkU/hPsP1DvGEJYRAAA=</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="0">
+        <Form Modified="1">
           <Name>Список</Name>
           <LatinName>Spysok</LatinName>
           <Desc>Список</Desc>
           <Type>List</Type>
           <Lang>CSharp</Lang>
-          <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACq1WXU8bRxR9t+T/MEpflghtqraRqhInAvNRWgIua5JKCKHx7mU9ZT3jzszikgqJYKnpW6QqIlKlNmrUH+DQRKIQnL9w5x9Vs16btTHEmPplvXdmzpx75t6zk8/lc3duE/vL55IHIQRfYds8NQemiR/wFN/hGZ6Z5/ga23iELbNvDvEIX2OrMw9PTRP/cX2VAfgLP+CxeYptPMnnbt/J5/K5WDEekkWuQW5RHxb09hdT3ei074uYa8ZDT2zpBpXQG1oADpJqCIoiABdfWEjTxPeWlTnA46lz7ITSGzzFY/MMz/AY/83yIIWPYrn9COawt/7EDo6hyia+xFaKYammRP82TTzDE/OLOTQvSYF4WkgawjQPypJaamNt1Yea6MJpDVSd+jC4QzK6vrBS+QF87XpxxY+oUvdmhR/XgOt5IWvfiFhyGs3HUXTfubXElN78fO2Jnvveny6v0Yc7X05X76591/gsvDWxkc/V40rEfFKnUjMakQRurDra7Duzr8gllPK5nzvl1t1xR7CALHJmX9gTcCY6w+ks+yvv1mGZ1oAUxiNWFFxpt7SyuFyeW53KFPuVZedOB0FRRHGNO7rK1ERmoQe6RENQHmhb+sq5++kkSSKup21aPCwJxTQT3J3jQXfpnj27JPWO5kpTzfz/QexlaAyR7ea4EVOaFCz8Y6arJSnqIDUD5axvZOWw09xloaEixPZ8zH1SICUpQklr7gxVzLcl8KBvRlLG3fUSdCx5AjOo1CcSQiY4WdkBKVkAAwqKNEyo2uU+eUSjGMpUbZMlQYNV8IUM1BBlaIMy/bHjz0JkC2BvVA5r9YBquCGLfpDhPKTQ4GsIBqkkneWB9oBKv+ooLa2HqeStDD/pi5QeV0GCdQzban2u5OJv5hDf4htsm308djIoI/BJmMyzKJpnkQbpdB5FwbUUEdnKvg2p46sVKkqgGlLg6wl0flYrdeC2gecisJ7lVISIyKJahsYkWePsxxgWZx+QOP1HCoTHUXTpkfYrN4idwnbBJkmRRtEM9bc3MyWXia5wDyLwdUkw+w0eJz0P9CxEYA1piVYgcro59ViMmMsFoN7667O61xP2PimK+u4opFKrGMotwbgBHzIDW0KCBzoJXd6xfdviH9jCU2yZXxOnPcJW6rO/dzoldWDruM+w5eKf5sCG8T227M0FX+G7xIrb+BZf4Kl5joemafbxzMKapmO981vYnSQlkEwE1+z+zqJilfIQgmHfiBvlcn5FGisXN32UhZdYkzPRG5mlGpJP6UBE1Mcq/zrwoFyF7pWkV2nrG5k2THpe2amzwr8ola0N6leJs0MliVlAGB8s1KtbZ5BEzILJ8/1GddFVqAupR8noRikURa0muD0wtdnd5KHYSRysXJUiDqurEDKlQarUgh0OjfEuHamzWUUmxjnfRyAVE1x9zZQW8txIhooxeMMAHnQuGfncXif0H6sKAaFbDQAA</GeneratedCode>
+          <Abstract>1</Abstract>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACu1X3U4bRxS+t+R3GJGbdYSWXrQ3ISYC81NaChbrJBcIWePdgz1lPbOdmTWlCIlgqeldpCoiUqUWNeoDOJRIFAJ5hbNvVM16ba+NQ7DhplJ94fXOz3e+c+Z8Z46zmWxm6iExn2wmfhBC8BivohfRYdTEj3iB7/ESL6NX+Bav8ARb0UF0hCf4FlvtdXgRNfFv21UpgD/xI55FL/AKz7OZ3ng2MzWFx9EBnuE5XmALT81sqBivkmWuQW5RF5b09pfTndFZ1xUh14xXHbGld6iE7tQScJBUg1cQHtj42hiLmvjB8I0O8Wy6hx2TfYcXeBa9xEs8w3/SDEn+s1h2P0J01N1/bibHiFcZ32ArwTBUE6J/RU28xPPo5+goekPyxNFC0irMcq8kqaE2lqk+1DgunNZBBdSFQQvx7MbSWuV7cLXthBXXp0o9ni2PZzkV5hlroiiUDgMfOGe0JBpUskaJFoXyw1p5hSk9kdvMZoKw4jOXBFRqRn0S2yd3tk4ekXvwIZvZa2dzh11DMI8sc2Ze2E9g5cge2e+kfOKJ0lQz9x5cWIUdK9eG3rubWvtxfaY0yRv450zXilIEIDUDZW1s5qZ7hswye1VoqAixvRhyl+RJUYqqpHV7jirmLgpZf9K3IrVbgg4lj0GS0f1sZj9dGx5O/V8N/hvVYF64YR24Ngf+jQglp/5i6Psz1sRseRSN04rSkrp6QOz3IFTyiHyC5OclfE1hpd0AVmkdSH48sRUEV9ouri2vlhbWU5K4+VqyZz2vIPywzi1dYyqtRAd0kVZBOaDN1aisr76YJPGI7WjjFq8WhWKaCW4vcK+zNVFb+/uBhCoTnKw1QErmwUDREskwoWqXu6RE1TZZEdRbB1dITw2JEt2hTH/OpzRE2qv9W5h/GnhUwx0J9IMMpyCFBleDN8gizhQHtANUujVLaWlUquK3Evyor1N6XgMJJutN6vTpzsZfoyM8xXd4ZfohK4VyCz4xk0Xm+4vM1yCt9qMguJbCJ1vptyEXxs0RKkigGhLg0QIUH9NaANzk4oIPRn5WRQifLKtV2JkkTzn7IYTl+SckTH6RPOGh73/yNPuDNoidwHbAJkmB+v4cdbfLqURLja5xB3xwdVEw026O6JkDeh58MLJaoRXwrY47XQK3dOMaUHf/SIQed8M5Qwoi2L0Nn+QaHkorxhiPCpmDLSHBAf2M+uGwIjrMIv6OLfM/IPolrqgn2Erq6W9tVSSV1lTWl9iy8Y/oMP7z8AFbpivHY3wfl9wrPMXXeBG9wqOoGR3gpYGNmpYp/d/C7iQpgmTCG1Hp7U2FGuVV8IY1Xnfypdf+j+WLnTxKwonLkJXrzsxTDfE1MDAiglHzPQDulWrQuUm7+bWxmZJcrG9lls4L93qUTFpQt0asBpUkZB5hfDA9b9bKIImQeZM9e7ctlusQCKlv49GdXCiIel1wc1aq3DHynWjE1apUkyKs1tahypQGqZJKa3HYGa+vSKqYiUhuxKN9BlIxwdXXTGkhe5VjaBwGkB8A99rNQ7eB/xeUg9+lRxAAAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>Записи</TabularList>
         </Form>
@@ -24123,14 +24123,14 @@ FROM
           <GeneratedCode Zip="1">H4sIAAAAAAAACr1Sy2rbQBTdC/QPs7RDkD+gpVDSx6oUmtBtGY8njlpZMpoRcSgGx4J2EwiUoG6apA39ADexqWrH8i+c+0dlJCsRjRNCKb0r6Uj33nPOPbZlW40122LLwiky2qchxVhghgnmmNMhzpDhHCMaUIJznGFU/IcZxbh4s9mVfmtrRz4JRNSRvnaEqkz8ggxjijGjA4YFDfJRE4zL4QxjZJhSjEsDmd22tdawLduKlOu32WMhgsjXrt/eDLb1Lg/lg/LTc+nLkGvZ2ghaBl2JOzgyOynBGHOkmCJdPcDBV0xwQUnuwAApjjHCFBkWSOljSfi+zZ/yjRkuC0sxwa+cos87UnW5kKtoVnzIadqW0ly7ggmPK/Vv7mNb74v7dKOm5wq23MDVni/Ya+5Fcourdw+bQeA9Ynlz7a/2vmy+lUqzG7pO8IOOMKVhvaCxZGNKh3vXLxXcVKPBcHrP/PzR5ziOsbKKhlJHoc90GJnglGj/+lFwLXZY7WlPyK52A5/JXv1WbnyXu5rhGxaUmKRjTgm+U4w5pvSBEvp887zHmFzpyTBGSkM6oH06rN3u2Podbjp5XH+ag6wz2XNeSKV4W9Yr8irCt7mnVijvlz7dmQ224Uke/t9oFBZfUXCehUHnlVSRp2vmiKXMvm0tpfwG8JaoUNwEAAA=</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="0">
+        <Form Modified="1">
           <Name>Швидкий вибір</Name>
           <LatinName>Shvydkyi vybir</LatinName>
           <Desc>Швидкий вибір</Desc>
           <Type>ListSmallSelect</Type>
           <Lang>CSharp</Lang>
           <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACq1WW08bRxR+t+T/MCIvS4ScqGqltMSJwFxEQsFiTfOAEBrvHuwp65nNzCwurZAIlpq+RYoiR6raRo360EdDieRAIH/hzD+qZr02tjHEGPwy3rl8853v3CadSqfu3SX2l07FAyEE3+GZeWH2TQ0/4wl+wFM8Na/wPZ7hITbMnqnjIb7HRmsfnpga/pfxVBfA3/gZm+YFnuFxOnX3XjqVTkWK8RJZ4BrkJvVgXm99PdmenfI8EXHNeMkVm7pKJXSW5oGDpBr8nPAhg28spKnhJ8vK7GNz8hw7pnSAJ9g0L/EUm/ixmwfJfhEr04tg6p3zx3ZxBFU28C02Eowm/mHqFrVjG/5janiKx+ZXUzdvSZa4WkhaginuFyS1FEe6sgc11ofTCqiQetB/Q7y6Nr9c/BE8nXGjohdQpR7OCC+qANdzQlaeiEhyGrgVGgSPnLF4XGRKbzyZ3f529r4fhat0+rkq0+BB+JVbHRtfT6fCqBgwj4RUakYDEoOOFFUb+C8eYhOPrAfwI77GJh6Yutkj35HLSKZTv7QisX39tmA+WeDMfrCfwRlvLSe77K+wE8ISrQDJjsYyJ7jSmfzywlJhdmXyHPcp7MwJ6YK2oU2yZCwTMxzr2nJ10GamfD8ngqjCHV1marzroAs6T0ugEnTlfHO/vbxrvRor0PKD0lQz75YdsATVAUre7h0BU5pk7VXPmC7npQhBagbKWVvvlsJuyywJDUUhtuYi7pEsyUtRkrSSmaaKeTZEHvfsiAO/fV6CjiSPYfoVvCOhxAQny9sgJfOhT1mRTBOqdrhHfqBBBAWqtsiioP4KeEL6aoBKtEqZ/pLruyG6nb87LIfV0KcabsiiF2QwDyk0eBr8fipx4rmgXaDSKztKS5sGKv4qwE/6IqVnZZBgq4vNxJ46lsHXpo5HeIBnZg+bThfKEHxiJnMsCOZYoEE6rSEnuJYiIJvdXwNi+mqFchKohgT4egKd+2o5BG7T2drurHL2PIKFmcckSv6RLOFREFzqw16pesDaEBMkR4NgmnpbG8vchQA8nRfMtuOb8J0NwNZgpyhEQBbUElQnyG3Rb2MnsAMM6UqR2zXPBT0DAWgm+CItQtBxSYfFkLZcAOqcvz6rhx1hH5GcCHeGIZWUtoHcYowb8CHTsCkkuKDjqcsrTM+1+Cc28AQb5re4SxxiI+kRv7cyO+ketlu8xEYG/zL7dho/YcO+0fAdfojbyBke4Rs8Ma+wbmpmD08trKk5ttY/hZ0JkgfJhH/NatU6lCtTXgJ/UH+7kS3nj8GRbMkkQ0G4cSl1xjsrM1SDq6nUfTMiHCn8Q+B+oQztJ1Yn0tbWu9Iwznllt84I76JUNjaoVybONpUkYj5hvD9Qr06dfhIR8yfO7xu26q9AKKQexqIbmZATlYrg1mFqo33J92I7rmCFshRRqbwCJaY0SJW0DIdDdbQHU1LZrCLjF4S4A9xvvVrSqd3W1P98VdBz5g0AAA==</GeneratedCode>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACq1WTU8bRxi+W/J/GJHLEqFND+2lxInABESTgMU6zQEhNOy+2FPGM9uZWVNaRSJYanqLFEWOVLWNGvXQo6FEciCQv/DOP6pmvTY2OMQY9jI7X8/7vN+Tz+Vzd24T9+Vz6UAIwbd4ap/bPdvAT3iM7/EET+xLfIeneIAtu2ubeIDvsNU5h8e2gf/5oe4D+Bs/Yds+x1M8yufO1vO523fcPNFMVMiiMKA2aQgLZuvr6e7qTBjKRBgmKoHcNNtUQW9rAQQoaiAqygh8fO3gbQM/OoZ2D9vTZ9gpvX08xrZ9gSfYxg/9nEjhi1j+IIJt9u4fuc0xLLSOb7CVYbTxD9t0qD3d8B/bwBM8sr/apn1DCiQwUtEKzIiorKijOJbIAdTUPoLWQMc0hPMS0t3VheWNHyA0fpBshJxqfXdOhkkNhJmXqvadTJSgPKhRzu95EyWpTRJzEILRsqxTxeplWpKaJ9X19EwAHEIzMbmWz8XJBmchITFVhlFOUvCxIm0d/8UDbOOh8wR+wFfYxn3btLvkW/I5svncL50o7IqvSxaRRcHchP0M3mRnOzvlvvJODEu0BqQwHsuiFNr4peXFpfKDlekz3IewMy9VAMaFOCmQCT9lONF35PLg9WeiqCh5UhOeqTI92XcxAFOiFdAZuva++aq7/awzZFboOEMbalh4w05Ygu0h1rxZGZxpQwpO1FNmqiUlY1CGgfZW1/rN4Y75S9LAhpRb84kISYGUlKwoWvNnqWahC5P7Ayf6biswiRIpyDAb3lJQYVKQ5TooxSLo1rnMtjJbJlTviJCUqd4ijySNViCUKtJDTES3KTNf8n0/RL/3n40g/kkcUQPXJDAIMpyCkgZCA9F5FmnSBWACoCqsetoolwI6nZXhJ3OR0tMqKHjU8fZgLfPxlW3iIe7jqd3FtteHMgKflMk843yecQPK6wxFKYySnGz2z4bE8uUWKiqgBjLgqxkoddNyDMJlsVPbeyLYjwkszt0nSfZHCkQknH/WfYNWGgDrQkyRIuV8loZb68uiU6NLkrluPCbVBxxc1fU2pORkUS/B9hS5KeZd7Ax2iA59OXFjmgVg5oCDYVI8ohvAe47oERhRjQtAvftXInS3Z857pCjjnVH4ZAVsKK0UYzwqZBY2pYIAzPeUJ8Na5zCJ+Ce28Bhb9re0CRxgK2sBv3cSOGsOrhm8wJaPf9k9t4wfseWeY/gW36dd4hQP8TUe25fYtA27iycO1jY8V8ofws4UKYFiMrpiUepcKlapqEA0rH1dS5ezd99YuvjZUJZBWjG9yd7OHDUQGKrMuRUZXzXeYxBRuQrdB1QvvlbX+lIuzW/tjs7J8KKVXFjQsEq8OlUkYRFh4nx4Xp4r50kkLJo6kzdqXV+BWCozikbXUqEoazUpnK/0elfIY1lPq1W5qmRSqa5AhWkDSmdNwROwPd5TKKtiziKTFwxxC0TUeY3kc9kb5X89JK4P2A0AAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>ЗаписиМіні</TabularList>
         </Form>
@@ -37054,8 +37054,8 @@ FROM
           <Desc>Елемент</Desc>
           <Type>Element</Type>
           <Lang>CSharp</Lang>
-          <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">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</GeneratedCode>
+          <Abstract>1</Abstract>
+          <GeneratedCode Zip="1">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</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
           <ElementFields>
             <Field>
@@ -37063,7 +37063,7 @@ FROM
               <Caption>Назва</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>1</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>string</Type>
               <Multiline>0</Multiline>
@@ -37073,7 +37073,7 @@ FROM
               <Caption>Номер</Caption>
               <Size>100</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>2</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>string</Type>
               <Multiline>0</Multiline>
@@ -37083,7 +37083,7 @@ FROM
               <Caption>Дата</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>3</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>datetime</Type>
             </Field>
@@ -37092,7 +37092,7 @@ FROM
               <Caption>Валюта</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>4</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.Валюти</Pointer>
@@ -37106,7 +37106,7 @@ FROM
               <Caption>Замовлення клієнта</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>5</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Документи.ЗамовленняКлієнта</Pointer>
@@ -37120,7 +37120,7 @@ FROM
               <Caption>Каса</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>6</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.Каси</Pointer>
@@ -37134,7 +37134,7 @@ FROM
               <Caption>Контрагент</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>7</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.Контрагенти</Pointer>
@@ -37148,7 +37148,7 @@ FROM
               <Caption>Організація</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>8</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.Організації</Pointer>
@@ -37162,7 +37162,7 @@ FROM
               <Caption>Підрозділ</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>9</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.СтруктураПідприємства</Pointer>
@@ -37176,7 +37176,7 @@ FROM
               <Caption>Сума документу</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>10</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>numeric</Type>
             </Field>
@@ -37185,7 +37185,7 @@ FROM
               <Caption>Форма оплати</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>11</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>enum</Type>
               <Pointer>Перелічення.ФормаОплати</Pointer>
@@ -37195,7 +37195,7 @@ FROM
               <Caption>Договір</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>12</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.ДоговориКонтрагентів</Pointer>
@@ -37211,7 +37211,7 @@ FROM
               <Caption>Господарська операція</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>13</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>enum</Type>
               <Pointer>Перелічення.ГосподарськіОперації</Pointer>
@@ -37219,9 +37219,9 @@ FROM
             <Field>
               <Name>Коментар</Name>
               <Caption>Коментар</Caption>
-              <Size>0</Size>
+              <Size>920</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>14</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>string</Type>
               <Multiline>0</Multiline>
@@ -37231,7 +37231,7 @@ FROM
               <Caption>Автор</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>15</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.Користувачі</Pointer>
@@ -37245,7 +37245,7 @@ FROM
               <Caption>Менеджер</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>16</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>pointer</Type>
               <Pointer>Довідники.Користувачі</Pointer>
@@ -37256,12 +37256,21 @@ FROM
             </Field>
             <Field>
               <Name>ВідобразитиВБухгалтерськомуОбліку</Name>
-              <Caption>ВідобразитиВБухгалтерськомуОбліку</Caption>
+              <Caption>Відобразити в бух обліку</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>17</SortNum>
               <ReadOnly>0</ReadOnly>
               <Type>boolean</Type>
+            </Field>
+            <Field>
+              <Name>Підстава</Name>
+              <Caption>Підстава</Caption>
+              <Size>0</Size>
+              <Height>0</Height>
+              <SortNum>18</SortNum>
+              <ReadOnly>0</ReadOnly>
+              <Type>composite_pointer</Type>
             </Field>
           </ElementFields>
           <ElementTableParts>
@@ -37270,14 +37279,14 @@ FROM
               <Caption>Послуги</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>1</SortNum>
             </TablePart>
             <TablePart>
               <Name>Проводки</Name>
               <Caption>Проводки</Caption>
               <Size>0</Size>
               <Height>0</Height>
-              <SortNum>100</SortNum>
+              <SortNum>2</SortNum>
             </TablePart>
           </ElementTableParts>
         </Form>
@@ -54461,7 +54470,7 @@ FROM
           <Type>Function</Type>
           <Lang>CSharp</Lang>
           <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACs1X3U4bRxS+t+R3GHxlImt90ztCEDE/RXUAYae5qCo0Xh/MlvWOOzOuGyWRgEjlJlIqRIlUiUat+gDGAtU1tfMKZ96omv3xzrIYTJNInavdmTnfnO/8fLObzWQzxQfZDAkH/ow97OJQHeAIe9jHv/Ed9tSpOtzGP9VrHOJA/aRO1TvLFoZVYimbeVDMZrKZtnC8BlnzJPAdasOq3PtiLppdtG3W9qTjNSpsR3Yoh/HSKnjAqYR6idXBwhMc4UC9xn/wEofqEPtzGtujTRAtagOpSMZpAxa9epXTuobJZoSk0rGJ7VIhpqeUzbwIKLXaNdexSYhSdoR8+GwXODwieKxO8QLPcaT2sZ8XkmuPBVBu71bhRzkbAIQ4enCQbe7F79/Ej3ok34pFPMMu/qUdTq540CG+D/lb6JSYJ6QVQxRIiTVblDuCeVZ57avlgukqeUFW2p5dZSsOuHUyT3LljWfLWznyqpA8e6Kvv+JonJau2p/kseHExlaB3E3gGu5no/HtXPD8StdMOvFUPPdsUqVij2y0wNukDVh2oQmezNcYc8maWIdOgTz1nO/bsLa0QNrhE5knXtt1C8ZRi7Z0mPdwvPfRAlEH1HUfU3tvu8xofQtsxusiMp1omTDc8Crggi03maO7LDROF+FtLfALXuFlFG7Sog0g89MbWOvQyc+GcfRDSBtglW5mdiPjibZpchOJ+00foTg7JO+nJoxDNGiHOjI44w4O4ArwYeKEBpElL1+Smck4W0DrY5tZ43gjFXo8ASG0+TLnjOc3OWtw2rQeU+HYi61WgSRmVhhvFkgOz/CSYA8vsItXOFIH6g3BD2ofR+oI+36jHGJ/JmfyiPXHmBwXux6pkxasdSahxtiebiqrxIFK0JWfD5PT0tVY8OmbRxlBqYD8mrptGId0+vbSUpu/pZ8+dy/8jh+w7y8MpukEY/vNfbDE7LbWi9CnNQlNMj+m9ckr/x7ZvFOEV56Wy+uLT5Y/daorIJfABZ3HMq2BO073OCz3SlkUIjzGgb721Cn2cIh9HOgCgE7cjgYDrd4LxNXHk/mQTxrAWr3uqomh5cFHsL6kwg/C7GSkFOmZwDSwmzZ2xu1BSqz1/CNDt1H7DoQk+BueqxMcqMMwYtdZhqzG26aWuSnOPotW4jzE5/gcJY8jlKzA2Niq0B/iGoxG+vZP2eF7LaDYwxFe4AD721Vac2GTchlA7lBXwOwcKRYJ/oFdPMcr7KsjHGKXqCPsqgMtuv5r7jpW7v7eHGPf1/ehOjVi93FeTcC81bvgzjBdiyoteY+Y9+X/6LLzhT/t6RTa1AKvXt2FSLbTDVbwtYMIvXGJ2f+h3xaSDRcUgf5Wvlvk4p7zpSl0UsPaMtUnunPNk8LrMP4eSG69xuiGPOpdM6keTYUM4zU88fPUDX7hTKEYRyvx/4UneKXe4nvN3//N0n8B+vtqqN5Y/rSvq0Hyb9qGQ/XWdCBKnxmXiWVrtKQhQS5QnuJoKHYI9y8fSrphRw8AAA==</GeneratedCode>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACsVX3U4bRxS+t+R3GHxlImt90ztCLGJ+atUBhJ3mIqrQeH0wW9Y77s64bkQiAZHKTaREiBKpEo1a9QGMBapraucVzrxRNfs7Zm0wTaLO1e7OnG/Od36+mU2n0qn8g3SKBAPfYQ+7OJSHOMIe9vFvfI89eSaPtvFP+RqHOJA/yzP53jC5ZjU2lU49yKdT6VSbW06DlBwB7g41YU3sfbUQfl0yTdZ2hOU0KmxHdKgL0dQaOOBSAfUiq4OBpzjCgXyN/+AVDuUR9hcUtkObwFvUBFIRzKUNWHLqVZfWFUw6xQUVlklMm3I+O6V0at+n1GrXbMskAUrZ4uLhs11w4RHBE3mGl3iBI3mA/SwXrvKYA3XN3Sr8JOZ9gABHDRdE23Xi9+fxoxrjb/k8nmMX/1IOj8840CGeD9lb6BSZw4URQ+RIkTVb1LU4c4xy6ZuVnO4q2SerbcesslUL7DpZJJnyxrOVrQx5lRvfe6qvv+IoSktXHkzzWHNiYytH7iZwA/eL0fhuwX9+pWommXjKXzgmqVK+RzZa4GzSBqzY0ARHZGuM2aTE16GTI08d64c2lJYLpB08kUXitG07p221ZAqLOQ+jtY8KRB5S235Mzb3tMqP1LTCZW+eh6VTLMcMNpwI2mGKTWarLAuNkEd7WAr/gNV6F4SYt2gCyOLuBsQ6d7HwQRy+EtAFGcTKziYyn2ibJTSXuNX2IYu2QrJeaIA7hoB1qCX+POziAzcGDiRPqR5a8fEnmpuNsAa1HNvPa9vuTPHkCnCuQkrPDspsua7i0aTym3DJXmdvMkQye4xXBHl5iF69xJA/lG4If5QGO5DH2vd44wv5cRnc9lhztY1TfaiR2KhjrTECNsT3VR0bRBSpAFXs2yEdLFWDOY6xvpcWhAuJbarchiuLsHaXUNXtLC33p8v8dP2LfmxjMUvza8smlv8zMtpKIwKeSgCZZjGh99mK/Rzbv1N3Vp+Xy+tKTlc+d6gqIZbBB5bFMa2BH6Y7Ccq+UhSHCExyok06eYQ+H2MeBKgDoxB2oMVCCXSC22p4sBnySAMbaTVd1DKUIHoLxNeVeEOanIyVIz/mmvt2ssdMODFJkrRefGLqN2vdgCoK/4YU8xYE8CiJ2k2XAKlo2s7LNsPd5OBPnId7H4yjcOELjFRgbGxX6Y1yD4Uge+Ak7/KAEFHs4wkscYH+7Sms2bFJX+JA71OYwv0DyeYJ/YBcv8Br78hiH2CXyGLvyUImu95q5iZW5vzcn2Pf0fSjPtNh9mldTMG/1zj8zdNfCShs/R/Qj8v893zytTzo3gxy1wKlXdyFU6mRP5Ty5IFwtXGbmf2ixwniP+QFRN+K7dS1uM0+NAid92ERrqGbVdwpOwPgKML70BqMJqVOr5hJtmQgZxnN46uWp6/+o6doQRWvsLwtP8Vq+xQ+Kv/czpe766hY1lG8M77MnpX7yJy3DoXyrOxCmT4/L1ErVulBTHRuom+CoiXQA9y+J/xCyLQ8AAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
         <Form Modified="0">
@@ -54641,7 +54650,7 @@ FROM
           <Type>List</Type>
           <Lang>CSharp</Lang>
           <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACqVW3U4bRxS+t+R3GKU3S4Q2vUhvSpwIDCa0BFzWgQuE0Hj3sJ54PePMzNqlFRIBqeldqioyUqW2atUHcFAiUQj0Fc68UTXrH9bGOHbwzXrPzPnm+87fTjaTzTy4T+wvm0kehBD8BU+xjZfmFV7hKZ7hv3iCp6Zljlxfpbb9hf/hWbLpPJu5/yCbyWZixXhIVrgGuUd9WNbVh3M967zvi5hrxkNP7OkmldBfWgYOkmoI8iIAF99aSHOMH/EDXpojPJu7xsa/sY3v8ALPzGu8TMileJDcJ7HcQQTT6vuf28Vbte/iCba7Oy2hLp1/zDFe4rn5ybTMCckRTwtJQ5jnQUlSS2AM4IBvopHTGqg69WEYJ1ndXl4vvwBfu15c9iOq1KNF4cc14LogZO0bEUtOo0IcRY+de6tM6V3x8OmL70oNtVndehlWG6vzzwrNRnhvZiebqcfliPmkTqVmNCIJ3JjM7w5E+Wtyy8HZzI+dAunhNgQLyApn9oX9AM5MZ7m7y/5K+3VYozUguXHH5wVX2i2ur6yVljbmUkU4thzc+SDIiyiucUdXmJpJOXqgizQE5YG2Jamcr76cJYnF9bQlz8OiUEwzwd0lHvRcD2weEoGd+ClNNfMnDtwaNEeEYFLviClNchZki+lKUYo6SM1AOds7aWl2m7smNJSFqBZi7pMcKUoRSlpzF6hivk3ak4EdSXn1/CXoWPIEZlj1FxJCJjhZb4CULIChaIiumVC1z31SoqpKVgUNNsAXMlAjpNMmZfpTWUxDpPN4MMHxz+sB1XBHAoMgoylIocHXEAyzSDrAA+0BlX7FUVrauaGStxJ8r29S2qqABNu/tiUGZoSLv5oWvsd3eGUO8cxJoUzAJ2FSYFFUYJEG6XQeecG1FBHZS7+NqNHxEcpLoBq6wNMFKEnTeh247b6lCOxYccpCRGRFrUFzljzn7GUMK4tPSNz9R3KEx1F0azYHgzaM3YXtgc2SPI2iBepXd1OFlrKucw8i8HVRMPthm1KZB3oRIrCDZJWWIXJ6cvoEJpRxA6jvPxWhR/1wPiZ5Ud+fhE93IoyklWB8HhWyAHtCggd6k0bxqI/DqBPxd2zjBbbNz+bIHHcmJ16aN/hbpyvMq57dvMa2i3+YI2vGj9i233/8Ez+YQ9PCK3yPb/HCvMGWOTaHeGlhzbFjp+O3sD9LiiCZCKbs9I5TvkJ5CMGoWX8nLddXkM/S4nYfJeElY8iZ6a8sUg3Jh2/IIurT1nsdeFCqQO+G0K+v7Z1UyyX9rezWReHfjJItC+pXiNOgksQsIIwPl+f4XhkmEbNg9vq8SYflBtSF1JMoupOEvKjVBLe5Uru9Q56JRjKtShUp4rCyASFTGqTqTlqHQ3PcvaE7q6zumSkTuAlSMcHVU6a0kNfzYaTa4fsB8KBzRchmDjqm/wH5Z1YtYwwAAA==</GeneratedCode>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACqVW3U4bRxS+t+R3GCU3S4Q2vWhvSpwIzE9pKVisk0hFCI13D/aU8Yw7M2tKq0gEpCR3qarISJXaqlUfwEGJRCGmr3DmjapZr83aGMcOezM7Z+Z8853fmXwun7t/j7gvn0sGQgj+gqfYxo59jpd4imf4L57gqW3ZIz/UmW1/4X94lmw6z+eu5PncvftuHmsmqmRVGFC7NIQVs/f5XE86H4YyFoaJaiB3zT5V0F9aAQGKGoiKMgIf3zh4e4wf8D127BGezV1h49/Yxrd4gWf2JXYSohlOpPBRLH8Qwbb6+udu8UY/7OAJttOdjlBK5x97jB08ty9sy56QAgmMVLQK8yIqK+oIjAEc0E1sFLQOukFDGMZJVrdWNirfQ2j8IK6EnGr9YFGGcR2EWZaq/rWMlaB8Oeb8oXdnvkmFls0D9l2TmZ01ps2dme18rhFXOAsJaVBlGOUkgRkT/Z0B735Jbjgwn/u5mww93KZkEVkVzE3YT+DNdJfTXe4rHzRgndaBFMYdX5RCG7+0sbpeXtqcyyTi2DTw56OoKHlcF56pMT2TUQzAlGgVdADGpaL2vvhsliQSPzCOvKiWpGaGSeEviain+qw7pEZ2nagNNSyc2HnrsD/CDZNqc6YNKTiQp8zUSko2QBkG2tvazprntvnr0kBFyr3lWISkQEpKVhWt+wtUs9AF7tHAjoy2AhMrkYCMsvuugiqTgmw0QSkWQa8DpP6QqZhQfSBCUqZ6j6xJGm1CKFWkRxhP9ykzH4tlFiIbzWcTHP+4EVEDtyQwCDKagpIGQgPRMIukDgIwAVAV1jxtlOsaOpmV4UdzndLTGihw9eoKY6BD+PirbeE7fIuX9hDPvAzKBHwSJsuM82XGDSivOxSlMEpyspudjcjS8R4qKqAGUuDpHJSEaaMBwtXgEgfXXLyKlJys6nXYnyWPBfshhtXFRyRO/0iBiJjzG6M56LRh7BS2BzZLipTzBRru7WQSLSPdEAFwCE1JMnetTWlZAGYROLh2skYrwL2eOX0CE5pxDaivPxWhB313PiRF2TiYhE/aFUbSSjA+jQpZgF2pIADzhPJ41BUx6kT8Hdt4gW37yh7Z427vxI59jb91q8I+78ntS2z7+Ic9cmL8gG13++Of+N4e2hZe4jt8gxf2NbbssT3EjoO1x57rj9/AwSwpgWIymrLSu0rFGhVViEZ1+1vZcvUA+SRb/HQoyyBpQ95Mf2WRGkiuvyGJbEyb7w0QUbkGvXdCP7+2tjMll9S3dlsXZXjdSy4taFgjXpMqErOIMDGcnuNrZZhEzKLZq/MmbZab0JDKTGLRrUwoynpdChcrvdM75FvZTLpVuaZkXK1tQpVpA0qnndYTsD/u5ZD2Kmf3zJQBfAJKMyn0V0wbqa76w0hrh5Dvgoi6T4R8Ln04/A9yVaLnbQwAAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>Записи</TabularList>
         </Form>
@@ -54652,7 +54661,7 @@ FROM
           <Type>ListSmallSelect</Type>
           <Lang>CSharp</Lang>
           <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACq1W3U4bRxS+t+R3GJGbJUKbVGpzUeJEYAdEQsFiTSMVITTePdhT1jObmVlTt0IiIDW9SxVFRqrUVq160UuDiORATF/hzBtVs/7BNo5jIL4Z75lzvvnO70w6lU7du0vsL51KFkII/oon2MCWeYkXeIJNfI9HeGLq5sD1VZ/aX/gfNhOls3Tq7r10Kp2KFeMlssQ1yG3qw6Le+XK2K53zfRFzzXjJE9t6l0robS0CB0k1BFkRgItvLaQ5xA/4DlvmAJuzl9j4NzbwGM+xaV5hKyHXx4NkPonlDiKYes/+zG5+1PctPMJGR9MS6tD5xxxiC8/Mz6ZujkiGeFpIWoI5HhQktQTGAA7YJj5yWgEVUR+GcZLdjcXV4vfga9eLi35IlXqYE35cAa4XhKw8FbHkNPQqNAwfOVPJusyU3ipSVX1QWa9E92vBi9x3T2mp6n0xNzW9mU5FcTFkPomo1IyGJAEdk/8t/DcRnNpY4Xt8g008NnWzT74mH6OSTv3UrpnuIVXBArLEmf1gP4Iz3d7uaNlfoRbBCq0AyYzjkhVcaTe/urRSeLI2e2n9DGoLQnqgbamRDJlyEx5TfSrji8idC4KsCOMKd3SZqek+Qw90npZAddCV89X97vaezVDiZzumSlPN/BsFcwV2R0TlJkghU5pkLOBzpst5KSKQmoFyNjb73bJq7orQUBRiZyHmPsmQvBQlSSvuPFXMt0l9PKCRFGTXXoKOJU9ghqNxR0KJCU5WqyAlC2AoSqIjJlTVuE8KVO2QZUGDNfCFDNSIMNBdyvSnMtgP0Z/DvQmOX48CquGWBAZBRlOQQoOvIRhmkTSIB9oDKv2yo7S0haySrwL8oK9Sel4GCbbXbccMTBUX35g6nuIxXph9bDp9KBPwSZgssDBcYKEG6bSXrOBaipBs93+NqNfxEcpKoBo6wNcLUJKm1Qi47UXrtrPO2YsYlnKPSdz5RzKEx2H40fQNRmkArAsxQ7I0DOepv7O1yj0Iwdd5wezddkOqT0KwE9IpChGSJbUCuzPkczHvYndgR/jQ1xOfzTMPdA5C0EzwZVqEsJeIHoEJ3bgC1LO/FqGHvXA+IlkR1Sbh0xleI2klGDejQuZhW0jwQH9Lw3jUNTfqRPwdG3iODfOLOTCH7YGPLfMaf2s3sHnZlZtX2HDxD3NgxfgBG/Zxg3/iO7Nv6niBp/gWz81rrJtDs48tC2sOHTvIn0FthuRBMhFccyi1jbJlyksQjLqibuXL5fvqRr64naUgvGRiOtO9nRzV4Gkq9ZBERNet9wh4UChD97HTq6+Nzb6WS/pbWdWc8K9GyZYF9cvEqVJJYhYQxofLc3yvDJOIWTBzed6kc30NIiH1JB7dyoWsqFQEt7lSW91DvhHVZFoVylLEpfIalJjSIFXnUnA47I577nRmlfV7+oq7d4AH7TdHOrXXFv0PECewZeYMAAA=</GeneratedCode>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACq1WT08bRxS/W/J3GJHLEqFND+2lxInABERDwWKdRipCaLz7sKesZ7Yzs6ZuFYmA1PSWKoqMVKmtWvXQo0FEciCmX+HNN6pmvTZrMI6B7GV23rz5ze/9ncnn8rkH94n98rlkIITgr3iMbeyal3iOx9jB93iIx6Zl9l1fZdT+wv+wkyid5nMX8nzu/gM7jxXjVbLMNcht6sOS3vl8ti+d830Rc8141RPbepdKGCwtAQdJNQRFEYCLby28OcAP+A67Zh87sxfY+De28QjPsGNeYTchmuFECh/FcocRTGuw/9QuXuuHLTzEdqppCaV0/jEH2MVT87NpmUNSIJ4WklZhjgdlSS2BMYBDexMbOa2DiqgPl3GS1Y2ltcp34GvXiyt+SJV6uCD8uA5cLwpZ/0rEktPQq9MwfORMzTUoV6LRZN82mN5KpB6E4Oup6c18LoorIfMJiajUjIYkgRuTBVv4byI4sV7C9/gGO3hkWmaPfEmuI5HP/dTLkP4hDcECssyZnbAfwZnuLada9is3I1ildSCFcVyKgivtltaWV8tP1mcvdj+F5qKQHmibZKRAptyEx1RGZXz6uHNBUBRhXOeOrjE1ndnogS7RKqgUXTlffNZfftEbUlt7jlWaaubfyqGrsDvCM7dBCpnSpGABnzNdK0kRgdQMlLOxmTXNqrmrQkNFiJ3FmPukQEpSVCWtu/NUMd8G9vGQRma3BB1LnoCM8sc9CVUmOFlrgJQsgH7XSP0kUjGhqsl9UqZqh6wIGqyDL2SgRjiC7lKmPxbHLEQ2ki8mOP5ZFFANdyQwDDKaghQafA3BZRZJmXigPaDSrzlKS5vOKpmV4Qd9ldLzGkhY6UV7uKu4+Ma08ASP8NzsYcfJoEzAJ2GyyMJwkYUapNMbioJrKUKynZ2NyNjxHipKoBpS4Js5KAnTWgTcVqQ123nG2fcxLC88JnH6RwqEx2F4bfiGvTQE1oeYIUUahvPU39la473eWRLM3m23pPokBNsnnYoQIVlWq7A7Qz4V8z52CjvChkxNfDLLPNALEIJmgq/QCoSDQAwITGjGFaDB/hsRejhw5yNSFFFzEj5pAxtJK8G4HRUyD9tCggf6GxrGoy67USfi79jGM2ybX8y+Oei1fOya1/hbr4DNy77cvMK2i3+YfSvGD9i2jxv8E9+ZPdPCczzBt3hmXmPLHJg97FpYc+DYVv4UmjOkBJKJ4IZNqbepWKO8CsGoS+pOtly8r25li5sOZeElHdOZHqwsUA2eplJfkojopvkeAQ/KNeg/eQb5tbGZKbmkvpVVXRD+VS/ZtKB+jTgNKknMAsL45fQcXyuXScQsmLk4b9K+vg6RkHoSi+5kQlHU64LbWKmt/iFfi0bSrco1KeJqbR2qTGmQKr0UHA674x48aa+ydk9fMfce8KD35sjn0pfI/yGor3DyDAAA</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>Записи</TabularList>
         </Form>
