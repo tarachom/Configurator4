@@ -6,8 +6,10 @@
         <!-- Кнопка, яка автоматично відкриває Popover по кліку -->
         <child>
             <object class="GtkMenuButton">
-                <property name="icon-name">edit</property>
                 <property name="tooltip-text">Перейменувати</property>
+                <property name="child">
+                    <object class="GtkImage" id="renameImage" />
+                </property>
                 
                 <!-- Вкладений Popover -->
                 <property name="popover">

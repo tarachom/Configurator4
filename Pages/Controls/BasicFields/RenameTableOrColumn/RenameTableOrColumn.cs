@@ -34,6 +34,7 @@ namespace Configurator;
 [Template<AssemblyResource>("RenameTableOrColumn.ui")]
 public partial class RenameTableOrColumn
 {
+    [Connect("renameImage")] Image renameImage;
     [Connect("popover_rename")] Popover popoverRename;
     [Connect("entry_old_name")] Entry entryOldName;
     [Connect("entry_new_name")] Entry entryNewName;
@@ -42,6 +43,8 @@ public partial class RenameTableOrColumn
 
     partial void Initialize()
     {
+        renameImage.SetFromPaintable(InterfaceGtk4.Icon.ForMenu.Edit);
+
         buttonRename.OnClicked += async (_, _) =>
         {
             if (RenameFunc != null)
