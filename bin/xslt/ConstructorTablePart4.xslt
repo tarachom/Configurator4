@@ -451,8 +451,9 @@ public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧас�
     //З моделі в таб частину
     List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; ToRecords()
     {
-        List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; rows = [];
-        for (uint i = 0; i &lt;= Store.GetNItems(); i++)
+        uint nitems = Store.GetNItems();
+        List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; rows = [with((int)nitems)];
+        for (uint i = 0; i &lt; nitems; i++)
             if (Store.GetObject(i) is ItemRow row)
                 rows.Add(new()
                 {
