@@ -7,7 +7,7 @@
   <Author>Тарахомин Юрій Іванович, accounting.org.ua</Author>
   <Desc>Конфігурація "Зберігання та Торгівля"
 https://accounting.org.ua/storage_and_trade.html</Desc>
-  <DateTimeSave>11.12.2026 12:14:28</DateTimeSave>
+  <DateTimeSave>13.12.2026 16:41:40</DateTimeSave>
   <DictTSearch>simple</DictTSearch>
   <GtkVersion>Gtk4</GtkVersion>
   <ConstantsBlocks>
@@ -2366,7 +2366,7 @@ https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange</Desc>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина Контакти</Name>
               <FullName>Таблична частина  контакти</FullName>
               <LatinName>Tablychna chastyna Kontakty</LatinName>
@@ -3217,7 +3217,7 @@ https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange</Desc>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина</Name>
               <FullName>Таблична частина</FullName>
               <LatinName>Tablychna chastyna</LatinName>
@@ -5364,7 +5364,7 @@ END]]></Value>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частин Контакти</Name>
               <FullName>Таблична частин  контакти</FullName>
               <LatinName>Tablychna chastyn Kontakty</LatinName>
@@ -5529,7 +5529,7 @@ END]]></Value>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина Файли</Name>
               <FullName>Таблична частина  файли</FullName>
               <LatinName>Tablychna chastyna Faily</LatinName>
@@ -6205,7 +6205,7 @@ END]]></Value>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина Контакти</Name>
               <LatinName>Tablychna chastyna Kontakty</LatinName>
               <Desc>Таблична частина</Desc>
@@ -7342,7 +7342,7 @@ END]]></Value>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина Контакти</Name>
               <FullName>Таблична частина  контакти</FullName>
               <LatinName>Tablychna chastyna Kontakty</LatinName>
@@ -7861,7 +7861,7 @@ END]]></Value>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина</Name>
               <FullName>Таблична частина</FullName>
               <LatinName>Tablychna chastyna</LatinName>
@@ -16269,7 +16269,7 @@ FROM
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина</Name>
               <FullName>Таблична частина</FullName>
               <LatinName>Tablychna chastyna</LatinName>

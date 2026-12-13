@@ -87,66 +87,63 @@ limitations under the License.
             List&lt;FilterControl.FilterListItem&gt; filterList = [];
             <xsl:for-each select="Fields/Field[FilterField = 'True']">
             { /* <xsl:value-of select="Name"/>, <xsl:value-of select="Type"/> */
+                <xsl:variable name="Field" select="concat($ConfTypeName, '_Const.', Name)" />
                 Switch sw = Switch.New();
                 <xsl:choose>
                     <xsl:when test="Type = 'string'">
                         Entry <xsl:value-of select="Name"/> = Entry.New();
                         <xsl:value-of select="Name"/>.WidthRequest = 300;
-                        object get() =&gt; <xsl:value-of select="Name"/>.GetText();
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, <xsl:value-of select="Name"/>.GetText());
                     </xsl:when>
                     <xsl:when test="Type = 'boolean'">
                         CheckButton <xsl:value-of select="Name"/> = CheckButton.New();
                         <xsl:value-of select="Name"/>.OnActivate += (_, _) =&gt; sw.Active = <xsl:value-of select="Name"/>.Active;
-                        object get() =&gt; <xsl:value-of select="Name"/>.Active;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, <xsl:value-of select="Name"/>.Active);
                     </xsl:when>
                     <xsl:when test="Type = 'integer'">
                         IntegerControl <xsl:value-of select="Name"/> = IntegerControl.New();
-                        object get() =&gt; <xsl:value-of select="Name"/>.Value;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, <xsl:value-of select="Name"/>.Value);
                     </xsl:when>
                     <xsl:when test="Type = 'numeric'">
                         NumericControl <xsl:value-of select="Name"/> = NumericControl.New();
-                        object get() =&gt; <xsl:value-of select="Name"/>.Value;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, <xsl:value-of select="Name"/>.Value);
                     </xsl:when>
                     <xsl:when test="Type = 'date' or Type = 'datetime'">
                         DateTimeControl <xsl:value-of select="Name"/> = DateTimeControl.New();
                         <xsl:if test="Type = 'date'">
                             <xsl:value-of select="Name"/>.OnlyDate = true;
                         </xsl:if>
-                        object get() =&gt; <xsl:value-of select="Name"/>.Value;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, <xsl:value-of select="Name"/>.Value);
                     </xsl:when>
                     <xsl:when test="Type = 'time'">
                         TimeControl <xsl:value-of select="Name"/> = TimeControl.New();
-                        object get() =&gt; <xsl:value-of select="Name"/>.Value;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, <xsl:value-of select="Name"/>.Value);
                     </xsl:when>
                     <xsl:when test="Type = 'pointer'">
                         <xsl:value-of select="substring-after(Pointer, '.')"/>_PointerControl <xsl:value-of select="Name"/> = <xsl:value-of select="substring-after(Pointer, '.')"/>_PointerControl.New();
                         <xsl:value-of select="Name"/>.Caption = "";
                         <xsl:value-of select="Name"/>.AfterSelectFunc = () =&gt; sw.Active = true;
-                        object get() =&gt; <xsl:value-of select="Name"/>.Pointer.UniqueID.IsEmpty() ? DBNull.Value : <xsl:value-of select="Name"/>.Pointer.UniqueID.UGuid;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.Empty, <xsl:value-of select="Name"/>.Pointer.ToSqlWhere(), true);  
                     </xsl:when>
                     <xsl:when test="Type = 'enum'">
                         DropDownControl <xsl:value-of select="Name"/> = DropDownControl.NewWithValues(ПсевдонімиПерелічення.<xsl:value-of select="substring-after(Pointer, '.')"/>_Dict());
                         <xsl:value-of select="Name"/>.MarginStart = 5;
-                        object get() =&gt; (int)ПсевдонімиПерелічення.<xsl:value-of select="substring-after(Pointer, '.')"/>_FindByName(<xsl:value-of select="Name"/>.Value);
+                        <xsl:value-of select="Name"/>.OnСhanged = () =&gt; sw.Active = true;
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, (int)ПсевдонімиПерелічення.<xsl:value-of select="substring-after(Pointer, '.')"/>_FindByName(<xsl:value-of select="Name"/>.Value));
                     </xsl:when>
                     <xsl:otherwise>
                         Label <xsl:value-of select="Name"/> = Label.New("<xsl:value-of select="Type"/>");
-                        object get() =&gt; new();
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, new());
                     </xsl:otherwise>
                 </xsl:choose>
-                filterList.Add(new(<xsl:value-of select="$ConfTypeName"/>_Const.<xsl:value-of select="Name"/>, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("<xsl:value-of select="normalize-space(Caption)"/>:", <xsl:value-of select="Name"/>, sw);
             }
             </xsl:for-each>
             form.Filter.GetWhere = () =&gt;
             {
-                List&lt;Where&gt; where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f =&gt; f.IsOn.Active).Select(f =&gt; f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         </xsl:if>
   </xsl:template>
