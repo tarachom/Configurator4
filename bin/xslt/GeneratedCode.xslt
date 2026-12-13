@@ -639,7 +639,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Конс
                       </xsl:when>
                       <xsl:when test="Type = 'composite_pointer'">
                           /* composite_pointer */
-                          QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                          QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                       </xsl:when>
                     </xsl:choose>
                 </xsl:for-each>
@@ -1102,7 +1102,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
                   </xsl:when>
                   <xsl:when test="Type = 'composite_pointer'">
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                   </xsl:when>
                 </xsl:choose>
             </xsl:for-each>
@@ -1729,7 +1729,7 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Доку
                   </xsl:when>
                   <xsl:when test="Type = 'composite_pointer'">
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                   </xsl:when>
                 </xsl:choose>
             </xsl:for-each>
@@ -2069,13 +2069,13 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
                   </xsl:when>
                   <xsl:when test="Type = 'composite_pointer'">
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.{<xsl:value-of select="$RegisterName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.{<xsl:value-of select="$RegisterName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                   </xsl:when>
                 </xsl:choose>
             </xsl:for-each>
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.owner, {<xsl:value-of select="$RegisterName"/>_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.owner, {<xsl:value-of select="$RegisterName"/>_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -2405,13 +2405,13 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
                   </xsl:when>
                   <xsl:when test="Type = 'composite_pointer'">
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.{<xsl:value-of select="$RegisterName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.{<xsl:value-of select="$RegisterName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                   </xsl:when>
                 </xsl:choose>
             </xsl:for-each>
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.owner, {<xsl:value-of select="$RegisterName"/>_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$RegisterName"/>_Const.TABLE}.owner, {<xsl:value-of select="$RegisterName"/>_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()

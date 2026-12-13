@@ -87,7 +87,7 @@ limitations under the License.
             List&lt;FilterControl.FilterListItem&gt; filterList = [];
             <xsl:for-each select="Fields/Field[FilterField = 'True']">
             { /* <xsl:value-of select="Name"/>, <xsl:value-of select="Type"/> */
-                <xsl:variable Name="Field" Select="concat($ConfTypeName, '_Const.', Name)" />
+                <xsl:variable name="Field" select="concat($ConfTypeName, '_Const.', Name)" />
                 Switch sw = Switch.New();
                 <xsl:choose>
                     <xsl:when test="Type = 'string'">
@@ -123,11 +123,12 @@ limitations under the License.
                         <xsl:value-of select="substring-after(Pointer, '.')"/>_PointerControl <xsl:value-of select="Name"/> = <xsl:value-of select="substring-after(Pointer, '.')"/>_PointerControl.New();
                         <xsl:value-of select="Name"/>.Caption = "";
                         <xsl:value-of select="Name"/>.AfterSelectFunc = () =&gt; sw.Active = true;
-                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.Empty, <xsl:value-of select="Name"/>.Pointer.ToSqlWhere());  
+                        Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.Empty, <xsl:value-of select="Name"/>.Pointer.ToSqlWhere(), true);  
                     </xsl:when>
                     <xsl:when test="Type = 'enum'">
                         DropDownControl <xsl:value-of select="Name"/> = DropDownControl.NewWithValues(ПсевдонімиПерелічення.<xsl:value-of select="substring-after(Pointer, '.')"/>_Dict());
                         <xsl:value-of select="Name"/>.MarginStart = 5;
+                        <xsl:value-of select="Name"/>.OnСhanged = () =&gt; sw.Active = true;
                         Where get() =&gt; new(<xsl:value-of select="$Field"/>, Comparison.EQ, (int)ПсевдонімиПерелічення.<xsl:value-of select="substring-after(Pointer, '.')"/>_FindByName(<xsl:value-of select="Name"/>.Value));
                     </xsl:when>
                     <xsl:otherwise>
@@ -141,13 +142,8 @@ limitations under the License.
             </xsl:for-each>
             form.Filter.GetWhere = () =&gt;
             {
-                List&lt;Where&gt; where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(filter.GetValueFunc.Invoke());
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f =&gt; f.IsOn.Active).Select(f =&gt; f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         </xsl:if>
   </xsl:template>
@@ -263,6 +259,7 @@ limitations under the License.
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -290,6 +287,7 @@ limitations under the License.
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -317,6 +315,7 @@ limitations under the License.
                         row.Update["#owner"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -344,6 +343,7 @@ limitations under the License.
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -371,6 +371,7 @@ limitations under the License.
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -398,6 +399,7 @@ limitations under the License.
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -600,7 +602,7 @@ limitations under the License.
                         </xsl:when>
                         <xsl:when test="Type = 'composite_pointer'">
                             /* Приєднання composite_pointer */
-                            <xsl:value-of select="$ConfTypeName"/>_Select.QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({<xsl:value-of select="$ConfTypeGroup"/>.<xsl:value-of select="$ConfTypeName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                            <xsl:value-of select="$ConfTypeName"/>_Select.QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$ConfTypeGroup"/>.<xsl:value-of select="$ConfTypeName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                         </xsl:when>
                     </xsl:choose>
                 </xsl:for-each>
@@ -1240,9 +1242,11 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
             <xsl:call-template name="AddColumnPeriod">
                 <xsl:with-param name="RowType">RegisterInformationRowJournal</xsl:with-param>
             </xsl:call-template>
+            <!--
             <xsl:call-template name="AddColumnOwner">
                 <xsl:with-param name="RowType">RegisterInformationRowJournal</xsl:with-param>
             </xsl:call-template>
+            -->
             <xsl:call-template name="AddColumnOwnerType">
                 <xsl:with-param name="RowType">RegisterInformationRowJournal</xsl:with-param>
             </xsl:call-template>
@@ -1344,9 +1348,11 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
             <xsl:call-template name="AddColumnPeriod">
                 <xsl:with-param name="RowType">RegisterAccumulationRowJournal</xsl:with-param>
             </xsl:call-template>
+            <!--
             <xsl:call-template name="AddColumnOwner">
                 <xsl:with-param name="RowType">RegisterAccumulationRowJournal</xsl:with-param>
             </xsl:call-template>
+            -->
             <xsl:call-template name="AddColumnOwnerType">
                 <xsl:with-param name="RowType">RegisterAccumulationRowJournal</xsl:with-param>
             </xsl:call-template>

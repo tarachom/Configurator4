@@ -259,6 +259,7 @@ limitations under the License.
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -286,6 +287,7 @@ limitations under the License.
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -313,6 +315,7 @@ limitations under the License.
                         row.Update["#owner"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -340,6 +343,7 @@ limitations under the License.
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -367,6 +371,7 @@ limitations under the License.
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -394,6 +399,7 @@ limitations under the License.
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   </xsl:template>
@@ -596,7 +602,7 @@ limitations under the License.
                         </xsl:when>
                         <xsl:when test="Type = 'composite_pointer'">
                             /* Приєднання composite_pointer */
-                            <xsl:value-of select="$ConfTypeName"/>_Select.QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompisitePresentation}({<xsl:value-of select="$ConfTypeGroup"/>.<xsl:value-of select="$ConfTypeName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                            <xsl:value-of select="$ConfTypeName"/>_Select.QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$ConfTypeGroup"/>.<xsl:value-of select="$ConfTypeName"/>_Const.<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
                         </xsl:when>
                     </xsl:choose>
                 </xsl:for-each>
@@ -1236,9 +1242,11 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
             <xsl:call-template name="AddColumnPeriod">
                 <xsl:with-param name="RowType">RegisterInformationRowJournal</xsl:with-param>
             </xsl:call-template>
+            <!--
             <xsl:call-template name="AddColumnOwner">
                 <xsl:with-param name="RowType">RegisterInformationRowJournal</xsl:with-param>
             </xsl:call-template>
+            -->
             <xsl:call-template name="AddColumnOwnerType">
                 <xsl:with-param name="RowType">RegisterInformationRowJournal</xsl:with-param>
             </xsl:call-template>
@@ -1340,9 +1348,11 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Регі
             <xsl:call-template name="AddColumnPeriod">
                 <xsl:with-param name="RowType">RegisterAccumulationRowJournal</xsl:with-param>
             </xsl:call-template>
+            <!--
             <xsl:call-template name="AddColumnOwner">
                 <xsl:with-param name="RowType">RegisterAccumulationRowJournal</xsl:with-param>
             </xsl:call-template>
+            -->
             <xsl:call-template name="AddColumnOwnerType">
                 <xsl:with-param name="RowType">RegisterAccumulationRowJournal</xsl:with-param>
             </xsl:call-template>
