@@ -132,6 +132,11 @@ static class <xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePar
         <xsl:variable name="IncludeIconColumn" select="TablePart/IncludeIconColumn"/>
         <xsl:variable name="FieldsTL" select="TablePart/ElementFields/Field"/>
 
+        <!-- Абстрактний клас -->
+        <xsl:variable name="IsAbstract" select="TablePart/Abstract"/>
+        <xsl:variable name="IsAbstractClass"><xsl:if test="$IsAbstract = 'True'">abstract</xsl:if></xsl:variable>
+        <xsl:variable name="IsAbstractPrefix"><xsl:if test="$IsAbstract = 'True'">A_</xsl:if></xsl:variable>
+
         <xsl:variable name="OwnerExist" select="TablePart/OwnerExist"/>
         <xsl:variable name="OwnerName" select="TablePart/OwnerName"/>
         <xsl:variable name="OwnerLatinName" select="TablePart/OwnerLatinName"/>
@@ -155,6 +160,43 @@ static class <xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePar
 /*
         <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/>.cs
         Таблична Частина
+
+        <xsl:if test="$IsAbstract = 'True'">
+//Приклад
+
+using Gtk;
+using InterfaceGtk4;
+using AccountingSoftware;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Константи;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Довідники;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Документи;
+using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Перелічення;
+
+namespace <xsl:value-of select="$NameSpace"/>;
+
+[GObject.Subclass&lt;<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/>&gt;("<xsl:value-of select="$OwnerBlockLatinName"/><xsl:value-of select="$OwnerLatinName"/>_TablePart_<xsl:value-of select="$TablePartLatinName"/>")]
+public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> : <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/>
+{
+    partial void Initialize() { }
+
+    #region Функції
+
+    //protected override async Task ПісляДодаванняНового(ItemRow row) { }
+    <xsl:for-each select="$FieldsTL[((Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'boolean') and ReadOnly = '0') or
+        Type = 'pointer' or Type = 'enum' or Type = 'date' or Type = 'datetime' or Type = 'time' or Type = 'composite_pointer']">
+    //protected override async Task ПісляЗміни_<xsl:value-of select="Name"/>(ItemRow row) { }
+    </xsl:for-each>
+
+    #endregion
+
+    public static <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> New()
+    {
+        <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> tablePart = NewWithProperties([]);
+        tablePart.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return tablePart;
+    }
+}
+        </xsl:if>
 */
 
 using Gtk;
@@ -167,12 +209,12 @@ using <xsl:value-of select="$NameSpaceGeneratedCode"/>.Перелічення;
 
 namespace <xsl:value-of select="$NameSpace"/>;
 
-[GObject.Subclass&lt;<xsl:value-of select="$OwnerType"/>FormTablePart&gt;("<xsl:value-of select="$OwnerBlockLatinName"/><xsl:value-of select="$OwnerLatinName"/>_TablePart_<xsl:value-of select="$TablePartLatinName"/>")]
-public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> : <xsl:value-of select="$OwnerType"/>FormTablePart
+[GObject.Subclass&lt;<xsl:value-of select="$OwnerType"/>FormTablePart&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$OwnerBlockLatinName"/><xsl:value-of select="$OwnerLatinName"/>_TablePart_<xsl:value-of select="$TablePartLatinName"/>")]
+public <xsl:value-of select="$IsAbstractClass"/> partial class <xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> : <xsl:value-of select="$OwnerType"/>FormTablePart
 {
     #region Модель даних
     
-    [GObject.Subclass&lt;GObject.Object&gt;("<xsl:value-of select="$OwnerBlockLatinName"/><xsl:value-of select="$OwnerLatinName"/>_TablePart_<xsl:value-of select="$TablePartLatinName"/>_ItemRow")]
+    [GObject.Subclass&lt;GObject.Object&gt;("<xsl:value-of select="$IsAbstractPrefix"/><xsl:value-of select="$OwnerBlockLatinName"/><xsl:value-of select="$OwnerLatinName"/>_TablePart_<xsl:value-of select="$TablePartLatinName"/>_ItemRow")]
     public partial class ItemRow : IRowSubclassTablePart
     {
         public static ItemRow New() =&gt; NewWithProperties([]);
@@ -243,13 +285,10 @@ public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧас�
 
     #region Функції
 
-    static Task ПісляДодаванняНового(ItemRow row) =&gt; Task.CompletedTask;
-    <xsl:for-each select="$FieldsTL[(Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'boolean') and ReadOnly = '0']">
-    static Task ПісляЗміни_<xsl:value-of select="Name"/>(ItemRow row) =&gt; Task.CompletedTask;
-    </xsl:for-each>
-
-    <xsl:for-each select="$FieldsTL[Type = 'pointer' or Type = 'enum' or Type = 'date' or Type = 'datetime' or Type = 'time' or Type = 'composite_pointer']">
-    static Task ПісляЗміни_<xsl:value-of select="Name"/>(ItemRow row) =&gt; Task.CompletedTask;
+    protected virtual Task ПісляДодаванняНового(ItemRow row) =&gt; Task.CompletedTask;
+    <xsl:for-each select="$FieldsTL[((Type = 'string' or Type = 'integer' or Type = 'numeric' or Type = 'boolean') and ReadOnly = '0') or
+        Type = 'pointer' or Type = 'enum' or Type = 'date' or Type = 'datetime' or Type = 'time' or Type = 'composite_pointer']">
+    protected virtual Task ПісляЗміни_<xsl:value-of select="Name"/>(ItemRow row) =&gt; Task.CompletedTask;
     </xsl:for-each>
 
     #endregion
@@ -272,15 +311,14 @@ public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧас�
 
         Grid.Model = model;
     }
-
+    <xsl:if test="$IsAbstract = 'False'">
     public static <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> New()
     {
         <xsl:value-of select="$OwnerName"/>_ТабличнаЧастина_<xsl:value-of select="$TablePartName"/> tablePart = NewWithProperties([]);
         tablePart.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return tablePart;
     }
-
+    </xsl:if>
     protected override void Columns()
     {
         <!--
@@ -438,7 +476,7 @@ public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧас�
     }
 
     //З таб частин в модель
-    ItemRow[] ToItemRows(List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; records) =&gt; [.. records.Select(x =&gt;
+    protected ItemRow[] ToItemRows(List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; records) =&gt; [.. records.Select(x =&gt;
     {
         var row = ItemRow.New();
         row.UniqueID = new(x.UID);
@@ -449,7 +487,7 @@ public partial class <xsl:value-of select="$OwnerName"/>_ТабличнаЧас�
     })];
 
     //З моделі в таб частину
-    List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; ToRecords()
+    protected List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; ToRecords()
     {
         uint nitems = Store.GetNItems();
         List&lt;<xsl:value-of select="$OwnerBlockName"/><xsl:value-of select="$OwnerName"/>_<xsl:value-of select="$TablePartName"/>_TablePart.Record&gt; rows = [with((int)nitems)];
