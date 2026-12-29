@@ -628,7 +628,7 @@ limitations under the License.
  * Дата конфігурації: <xsl:value-of select="Configuration/DateTimeSave"/>
  *
  *
- * Цей код згенерований в Конфігураторі 3. Шаблон Gtk4.xslt
+ * Цей код згенерований в Конфігураторі 4. Шаблон Gtk4.xslt
  *
  */
 

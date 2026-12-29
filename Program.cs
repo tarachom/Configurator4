@@ -29,7 +29,7 @@ namespace Configurator;
 
 class Program
 {
-    public static Application BasicApp { get; set; } = Application.New("ua.org.accounting.configurator4", Gio.ApplicationFlags.FlagsNone);
+    public static Application BasicApp { get; set; } = Application.New("ua.org.accounting.configurator4", Gio.ApplicationFlags.NonUnique);
 
     /// <summary>
     /// Основна форма

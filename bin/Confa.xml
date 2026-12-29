@@ -7,7 +7,7 @@
   <Author>Тарахомин Юрій Іванович, accounting.org.ua</Author>
   <Desc>Конфігурація "Зберігання та Торгівля"
 https://accounting.org.ua/storage_and_trade.html</Desc>
-  <DateTimeSave>13.12.2026 21:06:27</DateTimeSave>
+  <DateTimeSave>26.12.2026 12:27:31</DateTimeSave>
   <DictTSearch>simple</DictTSearch>
   <GtkVersion>Gtk4</GtkVersion>
   <ConstantsBlocks>
@@ -2366,7 +2366,7 @@ https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange</Desc>
             <AfterSave Action="0">AfterSave</AfterSave>
           </TriggerFunctions>
           <Forms>
-            <Form Modified="1">
+            <Form Modified="0">
               <Name>Таблична частина Контакти</Name>
               <FullName>Таблична частина  контакти</FullName>
               <LatinName>Tablychna chastyna Kontakty</LatinName>
@@ -37300,14 +37300,14 @@ FROM
           <GeneratedCode Zip="1">H4sIAAAAAAAACsVX224bRRi+t+R3mPjKqaz1DXdpGqXOAQs3iWKXXiAUjdd/nCXrHbMzxq3aSjkIwkVFURSChBSgiAdwQiKMjd1X+OeN0Oyud2ezdnHaBOZqD/N/8/2nb2bSqXQqfy+dIsHA77EnD/AYu9jDIQ6wgwPsyq/xVxziuTyVB1v4uzzEAfbkN/JU/miYXLOO/Uqn7uXTqXSqxS2nToqOAHebmrAqdj+aG31dNE3WcoTl1MtsW7SpC+GvVXDApQJqBVYDA09wiD15iH/jFQ7kAXbnFLZDG8Cb1ARSFsyldVh0ahWX1hRMOsUFFZZJTJtyfnPX0qnnvmvNVtW2TBKglSwu7j/ZARceEDyWp3iJ5ziUe9jNcuEq5hyoa+5U4KmY9QECHDVcEC3Xid4/ix7ViL/l83iGHfwTL7AT/+NAm3gcslO4VWAOF0YElSMF1mhS1+LMMUrFT5ZzOmXynKy0HLPCViywa2SeZErrT5Y3M+RlLs5hIuefcBimqSP3JjHXSKxv5sj0jlzDv3t3+vI7eYRDvJCn+Ab76gk7eIJ9+Rp/waH8Vh6q2rwDR6dc+c5C8Pmc//xStVOyFyh/5pikQvkuWW+Cs0HrsGxDAxyRrTJmkyJfg3aOPHasL1tQXFogreCJzBOnZds5balFU1jMuR/OfbBA5D617YfU3N0qMVrbBJO5NT4ynWgZM1x3ymCDKTaYpQQoME725TTq8AP28WpUeaRJ60Dmb25orEE7OxvE1QsprYNRGO/p2AhMtE06OzEQnj6OUKxtkvVSFcRlNGibWsJf4198AJuDBxMl2I80efGCzEzG2QRaC21mteWfj2PyCDhXIEVnm2U3XFZ3acN4SLllrjC3kSMZPMMrghd4iR3VLHJfviL4Vu7hUB5h15OLA+zOZHTqkSprH8N6VyOx0oKxxgRUGdtVfWUUXKACVPFng3w0VUHmPI/1pbQ4lEF8Su0WhFGcvsPUBpR9R0v9V+3wBt9iV+6rffkmzaCZjW+FJWa2lIQEHIsCGmQ+dPPWi/8G2Z1auVcel0pri4+Wb7sEyiCWwAaV3xKtgh2WQRie90rlKGR4jD11SJCneKEmYU8VCLSjDtU8UQK/QGxFg8wHfiUBjNXrlHUMpRgegvEx5V4wZicjJZyf8U19u2ljqG0wpMCaz24phOvVL8AUBH/Gc3miZgeRu+5t4F04bWoFvAGHM++Y0MW/orxE63k+CzeKWLwyI2OjTL+KanM0kgeGhJ13MNnHvjzEP7C7VaFVGzaoK3zAbWpzmJ0j+TzB37CD59jHrjxSDhF5hB25ryTae83EkTLvwURJP17gEC+x96Fc4ljvZOPvJzqVUZXF9xh9+/x/9z5vH0iSm0KSmuDUKjswUu1kP+U8qSBcTVxi5ge010K8v/zAqHP29BoXtZqnTAFpHz7RFqph9RWD3TI6LsSnXvNwTCrVrJlESyZCiNE/PPHyps78Q+zp+hBGL3Zpje4G3p3h0rsqqRPXQL7yOtOXVb8Yxk3DgXytExilU4/LxMrVulBTHBuom/BRE+wA7h9ILeeAjBAAAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
         </Form>
-        <Form Modified="0">
+        <Form Modified="1">
           <Name>Список</Name>
           <LatinName>Spysok</LatinName>
           <Desc>Список</Desc>
           <Type>List</Type>
           <Lang>CSharp</Lang>
-          <Abstract>0</Abstract>
-          <GeneratedCode Zip="1">H4sIAAAAAAAACqVWzW4bNxC+C9A7EMllHRibHtpLHSWw5Z+6dWzBqzgHwzCo3bHEiiJVkmtXLQI4Ntr0liIIFKBAf9EHkIsEUO3YfYXhGxVcreSVrNhSrAvFIefjN8OZb5nP5XP37xH3y+eSgRCCP+OpPcJX2MVTvMBz7OA5du0P+Ade4Ilt2yM/1Jntf+J/2LXP8QJP87lLez53776bx5qJKlkVBtQeDWHF1D+d61vnw1DGwjBRDeSeOaAKBksrIEBRA1FRRuDjawdvj/E9vsNze4TduUts/As7eIJn2LUvHFX8N8uJFG7E8ocRbHvgf+oWb8zHLr7BTurhiKW0/rbHeI6n9kfbtm9IgQRGKlqFeRGVFXVEJgAewkhiFrQBuklDGMVLVrdXNipfQ2j8IK6EnGr9YFGGcQOEWZaq8aWMlaB8Oeb8oXdnvm62WnUpqGjVa5uywszuGtPmzsxOPteMK5yFhDSpMoxykmBNUBq7Q6n/nHzg9Hzu+16l9PH3JYvIqmBuwr4Db6a3nO5yv3KrCeu0AaQwCY2iFNr4pY3V9fLS5lymWq+tFX8+ioqSxw3hmRrTMxnHAEyJVkEHYFy9au+zT2ZJYvED44IQ1ZLUzDAp/CUR9V2f9YY02F5StaGGhVMncx0OxqRlWhTOtCEFB/aUmVpJySYow0B72zvZcN02f10aqEhZX45FSAqkpGRV0Ya/QDUL3YU+GtqR8VZgYiUSkHF5uKugyqQgG/ugFIugLxtpfmRqJlS3REjKVNfJmqTRJoRSRXpMEugBZeamu81CZG/32QTHP2lG1MAtCQyDjKegpIHQQDTKIumPAEwAVIU1TxvlJEYnszJ8a65SeloDBa6fXcMMyYiPr2wb3+IJXthD7HoZlAn4JEyWGefLjBtQXm8oSmGU5GQvOxtTrddnqKiAGkiBp0tQck0bTRCuJ5c4ONHxKlJysqrX4WCWPBHsmxhWFx+ROP1HCkTEnH/wNoeTNoqdwvbBZkmRcr5Aw/puptAy1g0RAIfQlCRz38IpIwvALAIHJy9rtALc64czIDBhGFeABv5TEXowSOdDUpTN1iR8UlUYSyvB+DgqZAH2pIIAzBbl8bhPx7gT8Vfs4Bl27E/2yB7jP4luntuX+EuvK+zzvt2+wI6Pv9kjZ8b32HFPBvwd39lD28YLfIuv8cy+xLY9toeJAJ/ZY8/p41fQmiUlUExGU3Z6z6lYo6IK0TjVv1Usl6+Vj4rFT4eyDBIZ8mYGK4vUQPI5HLHI5rT13gQRlWvQfz8M6mt7J9NySX9rt3VRhlez5MqChjXi7VNFYhYRJkbL8/peGSURs2j28rxJxXITmlKZSSK6VQhF2WhI4e5K7/YPeSz3E7Uq15SMq7VNqDJtQOlUaT0BB5O8IFLNcvHPTHmRW6A0k0J/wbSR6lInxkY9gnwXRNR7KuRz6QPif7azxtGyDAAA</GeneratedCode>
+          <Abstract>1</Abstract>
+          <GeneratedCode Zip="1">H4sIAAAAAAAACu1WT08bRxS/W/J3GCWXJUJLD+0lxInA/CktBYt1yAEha7z7sKdez7gzs1AXIRFQm95SRZEjVWrTVv0ApiIShUC/wptvVM16ba+NA3Y49FIOrPfNzu/93pv3e/OymWxm5gGxf9lM/CCE4E94bo7wFZ7hOV7hJbbxEs/M9/gbXuGJaZkj11epz3/Hf/DMPMcrPM9m+vZsZmYG35rDGOYC23hqVyPFeIWscA1yh/qwrGufznatc74vIq4Zr3hiR+9RCb2lZeAgqYYgLwJw8bV1Zo7xPb7DS3OEZ7N9bPwD23iCF3hmXlji+HeaIcndiuUOIphWb/+5Xbw1OyV8g+1khyWW0PrTHOMlnpsfTMu8ITniaSFpBeZ4UJTUEhkDeAAjjpnTOqgG9WEYL17dWl4vfw2+dr2o7IdUqUdzpXH8pBL22Lk3V9ObzZrglDdr1Q1RZrq0ypS+N7WdzTSicsh80qBSMxqS2AmZ0AV5SCamlc3sd0qt63lXsICscGZf2HfgTJF9ctCtx4Sl0lQzf2J6a7DnTHWA9ieRySBKyJQmOQv2jOlqQYoGSM1AOVvbU7N9WPuZuyY0lIWoLUXcJzlSkKIiad2dp4r5S0LWnwx8kdotQUeSxyCJ9SCbOUiL8sHM/zL872W4IPyoDlzbw/xCRJLTcCkKQyu20hhyo2WlJfX1kO4mVhF5SD7A5HZ9XRNEsdmANVoHkhtHG3nBlXYL6ytrxcWNVAXf3L7duSDIizCqc0dXmUoLxwNdoBVQHmh7hSjns0+mSWxxPW2D4JWCUEwzwd1FHnS3JuLo/L8vocIEJ+u7ICULYKh/iMRMqGpynxSpqpFVQYMN8IUM1Iic0D3K9G0xpSHSUR2M4f5pI6Aa7khgEGQ0BSk0+BqCYRZxXXigPaDSrzpKS3vbqfitCN/q65SeVUGCrWhbKANScvGVaeEpnuCVnRucFMoYfGImSywMl1ioQTqdR15wLUVIdtJvI7r5zRnKS6AaEuDJEhQf03oDuK3FxRCs2JyyECFZUWuwN02ecvZNBCsLT0iU/CI5wqMw/OBpDiZtGDuB7YJNkzwNw3nq10qpQktZ17kHIfi6IJgdyyaMzAO9ACFYWa3SMoRON5wegTHDuAbU2z8RoUe9dD4medFojsMnuTVH0ooxPo4KmYcdIcEDvUnDaFTLHOURf8G2nZfNj+bIHONfce+8NC/x544qzPOu3bzAtou/mqN4yH6PbTu94lt8Zw5NC6/wFF/jhXmJLXNsDuMmfGGOHdvov4TmNCmAZCKYUOmdTfkq5RUIRk1Fd4qlPzh/VCxu8igKL25DzlRvZYFqiK+BIYtoTFrvDeBBsQrde7NXX1vbKcnF+lb20wXhX8+SLQvqV4mzSyWJWEAYHy7Pm7UyTCJiwXTf37jNcgMaQupxIrpTCHlRrwtuz0qVuk6+ErtxtypWpYgq1Q2oMKVBqqTTOhz2xpkikp5l45+a8CA3QSomuPqcKS1kv0+MjHoI+T7woDMq9KbrfwHwmA+SSw8AAA==</GeneratedCode>
           <NotSaveToFile>0</NotSaveToFile>
           <TabularList>Записи</TabularList>
         </Form>

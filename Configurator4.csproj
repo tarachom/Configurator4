@@ -30,6 +30,7 @@
     <Content Include="xslt/*.xslt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- Файли інтерфейсу *.ui -->
   <ItemGroup>
     <None Remove="**\*.ui" />
     <EmbeddedResource Include="**\*.ui">

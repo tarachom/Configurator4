@@ -820,6 +820,26 @@ namespace <xsl:value-of select="Configuration/NameSpaceGeneratedCode"/>.Дові
             </xsl:choose>
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            <xsl:for-each select="Fields/Field">
+                <xsl:choose>
+                  <xsl:when test="Type = 'pointer'">
+                      // pointer
+                      <xsl:value-of select="substring-before(Pointer, '.')"/>.<xsl:value-of select="substring-after(Pointer, '.')"/>_Pointer.GetJoin(QuerySelect, <xsl:value-of select="$DirectoryName"/>_Const.<xsl:value-of select="Name"/>, $"{<xsl:value-of select="$DirectoryName"/>_Const.TABLE}", "join_tab_<xsl:value-of select="position()"/>", "<xsl:value-of select="Name"/>");
+                  </xsl:when>
+                  <xsl:when test="Type = 'composite_pointer'">
+                      // composite_pointer
+                      QuerySelect.FieldAndAlias.Add(new ValueName&lt;string&gt;($"{SpecialFunc.CompositePresentation}({<xsl:value-of select="$DirectoryName"/>_Const.TABLE}.{<xsl:value-of select="Name"/>})", "<xsl:value-of select="Name"/>"));
+                  </xsl:when>
+                </xsl:choose>
+            </xsl:for-each>
+        }
+        */
+
         public async Task&lt;bool&gt; Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
